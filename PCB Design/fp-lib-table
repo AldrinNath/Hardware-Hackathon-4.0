@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "gd001 (1)") (type "KiCad") (uri "${KIPRJMOD}/gd001 (1).pretty") (options "") (descr ""))
+	(lib (name "Glyph") (type "KiCad") (uri "${KIPRJMOD}/Glyph.pretty") (options "") (descr ""))
+)

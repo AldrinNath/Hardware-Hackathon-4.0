@@ -1,0 +1,10 @@
+{
+  "additionalFiles": "",
+  "builtInLibrariesFolders": "C:\\Users\\lenovo\\AppData\\Local\\Arduino15\\libraries",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:esp32cam:CPUFreq=240,FlashFreq=80,FlashMode=qio,PartitionScheme=min_spiffs,DebugLevel=none,EraseFlash=none",
+  "hardwareFolders": "C:\\Users\\lenovo\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12,C:\\Users\\lenovo\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12",
+  "otherLibrariesFolders": "c:\\Users\\lenovo\\Downloads\\Drone\\libraries",
+  "sketchLocation": "C:\\Users\\lenovo\\Downloads\\HH4.0\\ESP32_CAM_SD_OTA"
+}
