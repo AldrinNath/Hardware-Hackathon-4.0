@@ -1,0 +1,24 @@
+{
+  "schema": "firmgen.build/1",
+  "source_fingerprint": "55b2850a635ddacf412af4997a803c23cb121aa9843360e1be992e0f39c058b8",
+  "image": "build/wifi_ap_clients.elf",
+  "image_sha256": "04cb96f6dddf29fa6033bbfe3a12ef385b121518b8d4f65a95dc44bc5f4e82f0",
+  "platform": "espidf",
+  "configuration": "C:\\Users\\lenovo\\Downloads\\06_ESP-IDF\\esp-idf-release-v5.5",
+  "compile_database_sha256": "df247c0b5ba40b1a27dd57f5a7f105fc797ae44c2e30376c36479fecf2d33804",
+  "metadata_hashes": {
+    "build/CMakeCache.txt": "84db883d21825fd38dd0227e64a6fb9eebac6315c4059d90d634f98daa4b4ba7",
+    "build/CMakeFiles/3.30.2/CMakeCCompiler.cmake": "88189819c2e13cfe61120f2946de5636461d483c24932f98ab784ea3fccc7d19",
+    "build/bootloader/bootloader.bin": "906cb7a6df5cbe34aee2a6502359ce3c2eeae8611f580a531db1eeda652f01f3",
+    "build/compile_commands.json": "df247c0b5ba40b1a27dd57f5a7f105fc797ae44c2e30376c36479fecf2d33804",
+    "build/flasher_args.json": "5f5c4107e6bbd48c31e45a1b329ef4129e6ce92cd44b45b132df0a3ea89098f2",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "build/project_description.json": "dc65ad8808e36158521c9aae5aeb5cad816670583400a11a33b75dea3ae949a3",
+    "build/wifi_ap_clients.bin": "0141ddd2bfc128089f9d260323a125373a24c77a1a9fd4f9747c7161cc683049"
+  },
+  "compiler_facts": [
+    "set(CMAKE_C_COMPILER \"C:/Users/lenovo/.espressif/tools/riscv32-esp-elf/esp-14.2.0_20241119/riscv32-esp-elf/bin/riscv32-esp-elf-gcc.exe\")",
+    "set(CMAKE_C_COMPILER_ID \"GNU\")",
+    "set(CMAKE_C_COMPILER_VERSION \"14.2.0\")"
+  ]
+}
