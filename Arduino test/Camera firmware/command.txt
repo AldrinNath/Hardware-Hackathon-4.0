@@ -1,0 +1,1 @@
+esptool --chip esp32 --port COM5 --baud 115200 --before no-reset --after no-reset --no-stub write-flash -z 0x0 CameraWebServer.ino.merged.bin
