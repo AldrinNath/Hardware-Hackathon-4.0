@@ -1,0 +1,161 @@
+{
+  "job_id": "101c6e73-20a1-4821-9ccf-258c624e3ebb",
+  "document_id": "0293d674-5fe0-40be-85f6-734369578992",
+  "frozen_at": "2026-12-18T01:46:29.200Z",
+  "requirement_count": 34,
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "ESP32-S-CAM Platform & Pin Bring-Up",
+      "description": "Covers the target board, firmware framework, and fixed GPIO and UART assignments required to bring up the hardware.",
+      "requirements": [
+        "The firmware shall target the ESP32S-CAM in the AI-Thinker layout, with an ESP32 dual-core 240 MHz processor, 4 MB PSRAM, and 4 MB flash.",
+        "The firmware project shall use ESP-IDF 5.x or Arduino-ESP32 with esp32-camera and esp_http_server.",
+        "The firmware shall use the specified fixed camera pin assignments and other listed pins: PWDN 32, XCLK 0, SIOD 26, SIOC 27, VSYNC 25, HREF 23, PCLK 22, D0–D7 = 5, 18, 19, 21, 36, 39, 34, 35, flash LED 4, status LED 33, and UART 1 and 3."
+      ],
+      "requirement_ids": [
+        "HW-001",
+        "IF-002",
+        "HW-002"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-2",
+      "name": "Wi-Fi SoftAP & DHCP",
+      "description": "Covers the WPA2 access point, its configurable credentials and channel range, DHCP/client limits, and startup time.",
+      "requirements": [
+        "The firmware shall provide a WPA2 SoftAP with configurable SSID and password, address 192.168.4.1 with DHCP, and support up to 4 clients.",
+        "The firmware shall configure the SoftAP to operate on Wi-Fi channels 1 through 13.",
+        "The system shall bring the access point up within 5 seconds of power-on."
+      ],
+      "requirement_ids": [
+        "IF-003",
+        "IF-004",
+        "PERF-003"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-3",
+      "name": "Camera Imaging & Frame Delivery",
+      "description": "Covers OV3660 initialization and JPEG frame handling, shared camera buffering and synchronization, capture and MJPEG streaming services, and their performance and failure behavior.",
+      "requirements": [
+        "The firmware shall use the OV3660 camera sensor and support its hardware JPEG output and QXGA image size of 2048×1536.",
+        "The firmware shall serve sensor JPEG frames as an MJPEG stream on port 81, viewable in a browser, VLC, or OpenCV, with a configurable frame-rate cap.",
+        "The firmware shall provide an HTTP request that returns a JPEG capture at a requested size up to QXGA (2048×1536), supports capture while streaming, and permits optional flash use.",
+        "The firmware shall run the stream service on a port separate from the control service so that streaming does not block control requests.",
+        "The control and stream servers shall share one camera service that owns two JPEG frame buffers in PSRAM and provides mutex protection for sensor settings.",
+        "The firmware shall serve the live MJPEG stream using HTTP GET :81/stream.",
+        "The firmware shall provide JPEG capture through HTTP GET /capture?flash=1&size=QXGA.",
+        "The system shall stream at least 15 frames per second at VGA resolution (640×480) to one client with latency under 300 ms.",
+        "The system shall complete a capture in under 1 second, or in under 2 seconds when flash is used or the capture is at QXGA.",
+        "If camera initialization or frame acquisition fails, the firmware shall report an error for the affected stream or capture request and shall not return the failed frame as a valid JPEG."
+      ],
+      "requirement_ids": [
+        "IF-001",
+        "IF-005",
+        "IF-006",
+        "IF-009",
+        "IF-010",
+        "IF-014",
+        "IF-015",
+        "PERF-001",
+        "PERF-002",
+        "DIAG-002"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-4",
+      "name": "Camera Controls & Persistent Settings",
+      "description": "Covers camera-setting defaults and control, validation of setting requests, and persistence of camera and Wi-Fi configuration.",
+      "requirements": [
+        "The firmware shall allow frame size, JPEG quality, brightness, contrast, saturation, white balance, exposure, gain, mirror/flip, and effects to be set, read back as JSON, and saved to flash.",
+        "At boot, the firmware shall set vertical flip on, brightness to +1, and saturation to −2.",
+        "The firmware shall store settings and Wi-Fi configuration in NVS in flash.",
+        "The firmware shall accept camera settings in a JSON body through HTTP POST /control.",
+        "The firmware shall save settings to flash through HTTP POST /settings/save.",
+        "The firmware shall reject a malformed JSON request to /control without applying any camera-setting changes."
+      ],
+      "requirement_ids": [
+        "IF-007",
+        "FR-001",
+        "IF-011",
+        "IF-017",
+        "IF-019",
+        "IF-020"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-5",
+      "name": "HTTP Control API & Web UI",
+      "description": "Covers the control HTTP server and web interface, including their routes, system-status reporting, and remote restart behavior.",
+      "requirements": [
+        "The firmware shall serve an offline single-page web UI at / with live view, capture, flash, and camera settings controls, usable on phones.",
+        "The firmware shall provide system status containing uptime, free memory, and connected-client count.",
+        "The firmware shall serve the web UI using HTTP GET /.",
+        "The firmware shall provide settings and system status as JSON through HTTP GET /status.",
+        "The firmware shall accept an HTTP POST request at /reboot that restarts the device.",
+        "The firmware shall run the control HTTP server on port 80 and expose the UI, /capture, /status, /control, /flash, /settings, /ota, and /reboot endpoints."
+      ],
+      "requirement_ids": [
+        "FR-002",
+        "DIAG-001",
+        "IF-013",
+        "IF-016",
+        "FR-004",
+        "IF-021"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-6",
+      "name": "Flash & Status LED Control",
+      "description": "Covers GPIO LED outputs, flash PWM and duty limits, and automatic flash shutoff.",
+      "requirements": [
+        "The firmware shall provide flash LED on/off control and 0–100% PWM level control, enforce a duty cap, and automatically turn the flash off after an auto-off timeout.",
+        "The firmware shall drive the status LED on GPIO 33 as an active-low output.",
+        "The firmware shall accept flash on/off and level control through HTTP POST /flash.",
+        "The firmware shall drive the flash LED on GPIO 4 using LEDC PWM."
+      ],
+      "requirement_ids": [
+        "IF-008",
+        "IF-012",
+        "IF-018",
+        "IF-022"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    },
+    {
+      "id": "cat-7",
+      "name": "OTA Firmware Update & Validation",
+      "description": "Covers HTTP-triggered firmware updates, image validation, and preservation of a bootable prior image if an update fails.",
+      "requirements": [
+        "The firmware shall verify that an OTA image is complete and valid for the target before activating it, and shall retain a bootable prior firmware image if validation or update writing fails.",
+        "The firmware shall support an over-the-air firmware update through HTTP POST /ota."
+      ],
+      "requirement_ids": [
+        "FR-003",
+        "FR-005"
+      ],
+      "tasks": [],
+      "gate": "ask",
+      "criteria": []
+    }
+  ],
+  "file_checksum": "13539f55373f840988bf5e1bf011be482f2fe6f5348cc3fc08c71daa10608402"
+}

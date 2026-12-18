@@ -1,0 +1,1299 @@
+{
+  "job_id": "101c6e73-20a1-4821-9ccf-258c624e3ebb",
+  "document_id": "0293d674-5fe0-40be-85f6-734369578992",
+  "saved_at": "2026-12-18T01:52:18.733Z",
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "ESP32-S-CAM Platform & Pin Bring-Up",
+      "criteria": [
+        {
+          "requirement_id": "HW-001",
+          "verifiability": "inspection",
+          "criterion": "The board and target configuration identify an ESP32S-CAM in the AI-Thinker layout with an ESP32 dual-core 240 MHz processor, 4 MB PSRAM, and 4 MB flash.",
+          "observable": "Board specification and firmware target/build configuration showing the board layout, processor, PSRAM capacity, and flash capacity.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the board specification and firmware target/build configuration.",
+            "Compare the layout, processor, and memory capacities with the stated values."
+          ],
+          "expected": "AI-Thinker ESP32S-CAM; ESP32 dual-core 240 MHz processor; 4 MB PSRAM; 4 MB flash.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-002",
+          "verifiability": "inspection",
+          "criterion": "The project configuration selects ESP-IDF 5.x, or selects Arduino-ESP32 and includes both esp32-camera and esp_http_server.",
+          "observable": "Project framework/version configuration and, for Arduino-ESP32, dependency manifest or build configuration.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the project framework and version configuration.",
+            "If Arduino-ESP32 is selected, inspect its dependency manifest or build configuration for both required components."
+          ],
+          "expected": "Either ESP-IDF version 5.x is selected, or Arduino-ESP32 is selected with both esp32-camera and esp_http_server included.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "HW-002",
+          "verifiability": "inspection",
+          "criterion": "The camera pin configuration maps PWDN, XCLK, SIOD, SIOC, VSYNC, HREF, PCLK, and D0–D7 to the specified GPIOs.",
+          "observable": "Camera pin configuration in the firmware source or board configuration.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the camera pin configuration.",
+            "Compare each signal's configured GPIO with the required mapping."
+          ],
+          "expected": "PWDN=32; XCLK=0; SIOD=26; SIOC=27; VSYNC=25; HREF=23; PCLK=22; D0–D7=5, 18, 19, 21, 36, 39, 34, 35, respectively.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "HW-002",
+          "verifiability": "inspection",
+          "criterion": "The firmware pin configuration assigns the flash LED to GPIO 4 and the status LED to GPIO 33.",
+          "observable": "LED GPIO assignments in the firmware source or board configuration.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the firmware's LED pin assignments.",
+            "Compare the flash LED and status LED assignments with the required GPIOs."
+          ],
+          "expected": "Flash LED=GPIO 4; status LED=GPIO 33.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "HW-002",
+          "verifiability": "inspection",
+          "criterion": "The firmware configuration uses UART 1 and UART 3 for the listed UART interfaces.",
+          "observable": "UART peripheral selections in the firmware source or board configuration.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the UART peripheral selections in the firmware source or board configuration.",
+            "Check that the selected UARTs are 1 and 3."
+          ],
+          "expected": "UART 1 and UART 3 are selected.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-2",
+      "name": "Wi-Fi SoftAP & DHCP",
+      "criteria": [
+        {
+          "requirement_id": "IF-003",
+          "verifiability": "hardware",
+          "criterion": "A client scan identifies the configured SoftAP as using WPA2 security.",
+          "observable": "Security type reported for the SoftAP by a Wi-Fi scan.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The ESP32_CAM is powered and the SoftAP is running."
+          ],
+          "procedure": [
+            "Scan for the SoftAP using a Wi-Fi client.",
+            "Inspect the security type reported for its SSID."
+          ],
+          "expected": "WPA2 is reported.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-003",
+          "verifiability": "hardware",
+          "criterion": "The SoftAP advertises the configured SSID and accepts a client using the configured password.",
+          "observable": "SSID reported by a Wi-Fi scan and the client's association result.",
+          "observable_kind": "state",
+          "preconditions": [
+            "A supported means of configuring the SoftAP SSID and password is available.",
+            "The ESP32_CAM is powered and the SoftAP is running."
+          ],
+          "procedure": [
+            "Set a chosen SSID and password through the supported configuration mechanism.",
+            "Scan for the SoftAP and compare its advertised SSID with the chosen value.",
+            "Attempt to join using the chosen password."
+          ],
+          "expected": "The advertised SSID matches the configured SSID and the client joins successfully using the configured password.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-003",
+          "verifiability": "hardware",
+          "criterion": "A joined client receives DHCP configuration from the SoftAP with 192.168.4.1 as the AP address and DHCP server or gateway.",
+          "observable": "Client lease details and the SoftAP interface address.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The ESP32_CAM SoftAP is running with DHCP enabled.",
+            "A Wi-Fi client is available to join the SoftAP."
+          ],
+          "procedure": [
+            "Join the SoftAP with a client configured for DHCP.",
+            "Inspect the client's lease details and the AP interface address."
+          ],
+          "expected": "The AP address is 192.168.4.1, and the client reports 192.168.4.1 as its DHCP server or gateway and has received a lease.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-003",
+          "verifiability": "hardware",
+          "criterion": "Four clients can remain connected to the SoftAP simultaneously, and a fifth client cannot join while all four slots are occupied.",
+          "observable": "Association status of five Wi-Fi clients.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The SoftAP is running and five clients are available to attempt connection."
+          ],
+          "procedure": [
+            "Connect four clients to the SoftAP and confirm each is associated.",
+            "Attempt to connect the fifth client without disconnecting any of the first four."
+          ],
+          "expected": "The first four clients are associated simultaneously and the fifth is not associated.",
+          "source": "derived",
+          "rationale": "The requirement's parameters constrain the maximum to four clients; checking a fifth connection attempt makes that maximum observable.",
+          "blocked_reason": null,
+          "review_state": "rejected",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-003",
+          "verifiability": "hardware",
+          "criterion": "A phone and a laptop can join the SoftAP and open the UI while neither device has internet access.",
+          "observable": "Phone and laptop association status and successful UI page loads with internet disconnected.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The SoftAP and UI are available.",
+            "A phone and a laptop are available, and the test network has no internet connection."
+          ],
+          "procedure": [
+            "Join the SoftAP from the phone and laptop.",
+            "Open the UI from each device.",
+            "Confirm that internet access is unavailable during the test."
+          ],
+          "expected": "Both devices join the SoftAP and load the UI while internet access is unavailable.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-004",
+          "verifiability": "hardware",
+          "criterion": "The SoftAP can be configured to advertise on each Wi-Fi channel from 1 through 13, and a Wi-Fi scan reports the selected channel for each setting.",
+          "observable": "Configured channel and channel reported for the SoftAP by a Wi-Fi scan.",
+          "observable_kind": "state",
+          "preconditions": [
+            "A supported means of selecting the SoftAP channel is available.",
+            "The ESP32_CAM is powered and a Wi-Fi scanner can observe the SoftAP."
+          ],
+          "procedure": [
+            "For each integer channel from 1 through 13, configure the SoftAP to that channel and start or restart it as required.",
+            "Scan for the SoftAP and record the channel reported by the scanner."
+          ],
+          "expected": "For every configured channel 1 through 13, the scanner reports that same channel for the SoftAP.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "rejected",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "PERF-003",
+          "verifiability": "hardware",
+          "criterion": "The SoftAP is first observable no later than 5 seconds after power is applied to the ESP32_CAM.",
+          "observable": "Elapsed time from power application to first detection of the SoftAP beacon.",
+          "observable_kind": "signal",
+          "preconditions": [
+            "A Wi-Fi scanner or capture instrument is ready to detect the SoftAP beacon.",
+            "The ESP32_CAM is in a powered-off state before the test."
+          ],
+          "procedure": [
+            "Begin recording or scanning for the SoftAP.",
+            "Apply power to the ESP32_CAM and start the elapsed-time measurement at power application.",
+            "Record the time when the SoftAP beacon is first detected."
+          ],
+          "expected": "The elapsed time is at most 5 seconds.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "rejected",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-3",
+      "name": "Camera Imaging & Frame Delivery",
+      "criteria": [
+        {
+          "requirement_id": "IF-001",
+          "verifiability": "hardware",
+          "criterion": "The connected camera is identified as an OV3660 with sensor ID 0x3660.",
+          "observable": "Camera sensor ID returned by initialization or read from the sensor ID registers",
+          "observable_kind": "return_value",
+          "preconditions": [
+            "The OV3660 camera is connected and powered."
+          ],
+          "procedure": [
+            "Initialize the camera.",
+            "Read the sensor ID reported by initialization or the sensor ID registers."
+          ],
+          "expected": "Sensor ID is 0x3660.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-001",
+          "verifiability": "hardware",
+          "criterion": "A hardware-JPEG capture can be produced at QXGA resolution.",
+          "observable": "Captured JPEG bytes and the decoded image dimensions",
+          "observable_kind": "state",
+          "preconditions": [
+            "The OV3660 camera is connected and initialized.",
+            "The camera is configured for QXGA."
+          ],
+          "procedure": [
+            "Request a QXGA capture.",
+            "Verify that the returned data decodes as JPEG.",
+            "Read the decoded image dimensions."
+          ],
+          "expected": "The capture is a valid hardware-produced JPEG with dimensions 2048×1536 pixels.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-005",
+          "verifiability": "hardware",
+          "criterion": "A client connecting to port 81 receives an MJPEG stream containing viewable sensor JPEG frames.",
+          "observable": "HTTP response and frame data received by a browser, VLC, or OpenCV client",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "The device is reachable over the network."
+          ],
+          "procedure": [
+            "Connect an MJPEG-capable client to the stream service on port 81.",
+            "Read multiple frames from the response.",
+            "Verify that the received frames decode as images."
+          ],
+          "expected": "The client receives multiple decodable JPEG frames as an MJPEG stream on port 81.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-005",
+          "verifiability": "hardware",
+          "criterion": "Changing the configured frame-rate cap changes the stream's configured maximum frame rate.",
+          "observable": "Configured cap and measured frame rate of the stream",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "The stream client is connected.",
+            "The firmware exposes a configurable frame-rate cap."
+          ],
+          "procedure": [
+            "Set the frame-rate cap to a value C supported by the firmware.",
+            "Measure the stream frame rate over the measurement interval used by the test.",
+            "Repeat with a different supported cap."
+          ],
+          "expected": "For each setting, the measured stream rate does not exceed its configured cap; changing the setting changes the applied maximum rate.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-006",
+          "verifiability": "hardware",
+          "criterion": "During active streaming, 100 capture requests that include both flash-disabled and flash-enabled requests each return valid JPEG data.",
+          "observable": "HTTP capture responses and JPEG decoding results for the 100 requests",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized and streaming is active.",
+            "The flash LED is available.",
+            "The device is reachable over the network."
+          ],
+          "procedure": [
+            "While maintaining an active stream, issue 100 capture requests, including requests with and without flash.",
+            "Check each response.",
+            "Attempt to decode each returned image as JPEG."
+          ],
+          "expected": "All 100 requests return valid JPEG images, including requests made with and without flash while streaming continues.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-006",
+          "verifiability": "hardware",
+          "criterion": "A capture requested at QXGA returns a JPEG whose decoded dimensions are 2048×1536 pixels.",
+          "observable": "Capture response bytes and decoded image dimensions",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "The device is reachable over the network."
+          ],
+          "procedure": [
+            "Request a QXGA capture.",
+            "Decode the response as JPEG and inspect its dimensions."
+          ],
+          "expected": "The response is a valid JPEG with dimensions 2048×1536 pixels.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-009",
+          "verifiability": "hardware",
+          "criterion": "A control request receives a complete response while a stream is active, and the stream and control services listen on different ports.",
+          "observable": "Control-request response and the listening ports of the control and stream services",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is reachable over the network.",
+            "A stream and a control request can be made concurrently."
+          ],
+          "procedure": [
+            "Start a stream and leave it active.",
+            "Send a control request while the stream remains active.",
+            "Record whether the control request receives a complete response.",
+            "Inspect the listening ports used by the control and stream services."
+          ],
+          "expected": "The control request receives a complete response while streaming continues, and the two services use distinct ports.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-010",
+          "verifiability": "inspection",
+          "criterion": "Both the control server and stream server obtain the camera service from the same shared service instance.",
+          "observable": "Server wiring or dependency configuration showing the camera service instance used by each server",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the server initialization and dependency wiring."
+          ],
+          "expected": "Both servers reference the same camera service instance.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-010",
+          "verifiability": "inspection",
+          "criterion": "The shared camera service allocates and owns two JPEG frame buffers in PSRAM.",
+          "observable": "Camera-service allocation and ownership code, including the selected memory-capability flags",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the camera-service buffer allocation and ownership code."
+          ],
+          "expected": "The service owns exactly two JPEG frame buffers, and both are allocated from PSRAM.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-010",
+          "verifiability": "inspection",
+          "criterion": "Access to sensor settings in the shared camera service is guarded by a mutex.",
+          "observable": "Sensor-setting access paths and their mutex lock/unlock operations",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the functions that read or modify sensor settings and the associated synchronization code."
+          ],
+          "expected": "Each sensor-setting access path is protected by the service mutex.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-014",
+          "verifiability": "hardware",
+          "criterion": "An HTTP GET request to port 81 at path /stream returns live MJPEG frames.",
+          "observable": "HTTP response to GET :81/stream and the received frame data",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "The device is reachable over the network."
+          ],
+          "procedure": [
+            "Send HTTP GET to :81/stream.",
+            "Read multiple frames from the response.",
+            "Verify that the response contains decodable JPEG frames."
+          ],
+          "expected": "The request returns a live MJPEG response containing multiple decodable JPEG frames.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-015",
+          "verifiability": "hardware",
+          "criterion": "An HTTP GET request to /capture with flash=1 and size=QXGA returns a valid JPEG.",
+          "observable": "HTTP response to GET /capture?flash=1&size=QXGA and JPEG decoding result",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera and flash LED are available and initialized.",
+            "The device is reachable over the network."
+          ],
+          "procedure": [
+            "Send GET /capture?flash=1&size=QXGA.",
+            "Check the response and decode its body as JPEG."
+          ],
+          "expected": "The request is accepted and its response body decodes as a valid JPEG.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "PERF-001",
+          "verifiability": "hardware",
+          "criterion": "With one client receiving VGA frames, the measured stream rate is at least 15 frames per second.",
+          "observable": "Frame count and elapsed time measured at the client",
+          "observable_kind": "state",
+          "preconditions": [
+            "One client is connected.",
+            "The stream is configured for 640×480 VGA.",
+            "The camera is initialized."
+          ],
+          "procedure": [
+            "Receive the stream for the performance test interval.",
+            "Count complete frames and measure elapsed time.",
+            "Calculate frames per second."
+          ],
+          "expected": "Measured frame rate is at least 15 frames/s.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "PERF-001",
+          "verifiability": "hardware",
+          "criterion": "With one client receiving VGA frames, measured frame latency is below 300 ms.",
+          "observable": "Per-frame capture-to-client latency measured with synchronized timestamps or an equivalent timing instrument",
+          "observable_kind": "state",
+          "preconditions": [
+            "One client is connected.",
+            "The stream is configured for 640×480 VGA.",
+            "The camera is initialized.",
+            "A method for measuring capture-to-client latency is available."
+          ],
+          "procedure": [
+            "Measure capture-to-client latency for frames received during the test.",
+            "Compare the measured latency values with the requirement threshold."
+          ],
+          "expected": "Measured frame latency is less than 300 ms.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "PERF-002",
+          "verifiability": "hardware",
+          "criterion": "A capture without flash at a non-QXGA size completes in less than 1 second.",
+          "observable": "Elapsed time from capture request to completed response",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "The requested capture size is not QXGA.",
+            "Flash is disabled."
+          ],
+          "procedure": [
+            "Record the time when the capture request is issued.",
+            "Record the time when the complete JPEG response is received.",
+            "Calculate the elapsed time."
+          ],
+          "expected": "Capture completion time is less than 1 second.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "PERF-002",
+          "verifiability": "hardware",
+          "criterion": "A capture using flash or at QXGA completes in less than 2 seconds.",
+          "observable": "Elapsed time from capture request to completed response",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is initialized.",
+            "For the flash case, the flash LED is available; for the QXGA case, QXGA capture is configured."
+          ],
+          "procedure": [
+            "Test a capture with flash enabled and/or a capture at QXGA.",
+            "Record the request and complete-response times.",
+            "Calculate elapsed time for each tested case."
+          ],
+          "expected": "Each tested flash-enabled or QXGA capture completes in less than 2 seconds.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "DIAG-002",
+          "verifiability": "hardware",
+          "criterion": "When camera initialization or frame acquisition fails, the affected stream or capture request reports an error and does not return the failed frame as a valid JPEG.",
+          "observable": "HTTP status or stream error indication, response body, and JPEG decoding result for the affected request",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is reachable over the network.",
+            "Camera initialization or frame acquisition failure can be induced for the request under test."
+          ],
+          "procedure": [
+            "Induce camera initialization failure or frame acquisition failure.",
+            "Issue the affected stream or capture request.",
+            "Inspect its error indication and response data.",
+            "Attempt to decode any returned frame data as JPEG."
+          ],
+          "expected": "The affected request reports an error, and no failed frame is returned as a valid JPEG.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-4",
+      "name": "Camera Controls & Persistent Settings",
+      "criteria": [
+        {
+          "requirement_id": "IF-007",
+          "verifiability": "hardware",
+          "criterion": "For each listed camera setting, submitting a supported value makes the settings JSON readback contain that setting with the submitted value.",
+          "observable": "JSON body returned by the settings readback after setting frame size, JPEG quality, brightness, contrast, saturation, white balance, exposure, gain, mirror/flip, and effects in turn",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is operating and each submitted value is supported by the camera firmware."
+          ],
+          "procedure": [
+            "For each listed setting, submit a request that changes only that setting to a supported value.",
+            "Read back the settings as JSON.",
+            "Check the JSON value for the changed setting."
+          ],
+          "expected": "For every setting, the readback JSON contains the submitted value for that setting.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-007",
+          "verifiability": "hardware",
+          "criterion": "Changing each listed camera setting changes the captured image relative to a baseline captured under the same scene and conditions.",
+          "observable": "Captured image data before and after changing each camera setting",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is operating with a stable scene and capture conditions."
+          ],
+          "procedure": [
+            "Capture a baseline image.",
+            "Change one listed setting to a supported value.",
+            "Capture another image without changing the scene or other settings.",
+            "Compare the captured image data, then repeat for each listed setting."
+          ],
+          "expected": "For each setting change, the resulting captured image data differs from the baseline image data.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-007",
+          "verifiability": "hardware",
+          "criterion": "Camera settings saved to flash are returned with their saved values after the device reboots.",
+          "observable": "Settings JSON readback after reboot",
+          "observable_kind": "state",
+          "preconditions": [
+            "The camera is operating and the settings under test have supported values."
+          ],
+          "procedure": [
+            "Set the listed camera settings to supported values and save them to flash.",
+            "Reboot the device.",
+            "Read back the settings as JSON."
+          ],
+          "expected": "After reboot, each listed setting has the value saved before reboot.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "FR-001",
+          "verifiability": "hardware",
+          "criterion": "After boot completes, the camera reports vertical flip on, brightness +1, and saturation −2.",
+          "observable": "Camera setting values after boot, read from the camera control state or sensor settings",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is booting with the OV3660 camera connected."
+          ],
+          "procedure": [
+            "Power on or reset the device.",
+            "Wait for camera initialization to complete.",
+            "Read the vertical flip, brightness, and saturation values."
+          ],
+          "expected": "Vertical flip is on, brightness is +1, and saturation is −2.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-011",
+          "verifiability": "target",
+          "criterion": "Camera settings and Wi-Fi configuration written by the firmware are present in NVS and are restored with their saved values after restart.",
+          "observable": "NVS entries for camera settings and Wi-Fi configuration, and the corresponding values loaded after restart",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is running with NVS initialized and camera settings and Wi-Fi configuration available to save."
+          ],
+          "procedure": [
+            "Set camera settings and Wi-Fi configuration to known values and save them.",
+            "Verify the corresponding values are stored in NVS.",
+            "Restart the device.",
+            "Read the restored camera settings and Wi-Fi configuration."
+          ],
+          "expected": "NVS contains the saved camera settings and Wi-Fi configuration, and after restart the firmware restores the saved values.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-017",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST to /control with a valid JSON body applies the supplied supported camera-setting values.",
+          "observable": "Camera setting state after the HTTP response to POST /control",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is operating, the HTTP service is reachable, and the submitted settings and values are supported."
+          ],
+          "procedure": [
+            "Send an HTTP POST request to /control with a JSON body containing supported camera-setting values.",
+            "Read the camera setting state after the request."
+          ],
+          "expected": "Each supplied setting has the value specified in the JSON body.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-019",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST to /settings/save causes the current camera settings to be available with the same values after reboot.",
+          "observable": "Camera settings readback after POST /settings/save and subsequent reboot",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is operating, the HTTP service is reachable, and the camera has current settings to save."
+          ],
+          "procedure": [
+            "Set the camera to known supported values.",
+            "Send an HTTP POST request to /settings/save.",
+            "Reboot the device.",
+            "Read back the camera settings."
+          ],
+          "expected": "After reboot, the camera settings match the values present when POST /settings/save was sent.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-020",
+          "verifiability": "hardware",
+          "criterion": "A malformed JSON body sent by HTTP POST to /control receives a non-success HTTP status.",
+          "observable": "HTTP response status for POST /control with a malformed JSON body",
+          "observable_kind": "return_value",
+          "preconditions": [
+            "The device is operating and the HTTP service is reachable."
+          ],
+          "procedure": [
+            "Record the current camera settings.",
+            "Send an HTTP POST request to /control with a malformed JSON body.",
+            "Record the HTTP response status."
+          ],
+          "expected": "The response status is not in the 2xx success range.",
+          "source": "derived",
+          "rationale": "The stated acceptance criterion requires the malformed request to be rejected but does not specify how rejection is exposed; a non-2xx HTTP status is an externally observable rejection result.",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-020",
+          "verifiability": "hardware",
+          "criterion": "A malformed JSON body sent to /control leaves every camera setting unchanged.",
+          "observable": "Camera setting state before and after POST /control with malformed JSON",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is operating and the HTTP service is reachable."
+          ],
+          "procedure": [
+            "Record all camera settings.",
+            "Send an HTTP POST request to /control with a malformed JSON body.",
+            "Read all camera settings again and compare them with the recorded values."
+          ],
+          "expected": "Every camera setting has the same value after the request as before it.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-5",
+      "name": "HTTP Control API & Web UI",
+      "criteria": [
+        {
+          "requirement_id": "FR-002",
+          "verifiability": "hardware",
+          "criterion": "With the device offline, a phone connected to its access point can use the page at / to view the live camera, capture an image, operate the flash, and change camera settings.",
+          "observable": "The phone browser's rendered UI, live camera image, capture result, flash behavior, and camera setting values",
+          "observable_kind": "state",
+          "preconditions": [
+            "A phone is connected to the device access point.",
+            "The device has no internet connection.",
+            "The camera and flash hardware are connected."
+          ],
+          "procedure": [
+            "Open / in the phone browser.",
+            "Confirm a live camera image is displayed.",
+            "Use capture and confirm an image is produced.",
+            "Operate the flash control and confirm the flash changes state.",
+            "Change a camera setting and confirm the selected setting changes."
+          ],
+          "expected": "The live view displays camera imagery, capture produces an image, the flash responds to its control, and a changed camera setting is reflected by the UI or camera.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "DIAG-001",
+          "verifiability": "hardware",
+          "criterion": "A status response contains values for uptime, free memory, and connected-client count.",
+          "observable": "The JSON body returned by the status endpoint",
+          "observable_kind": "log_output",
+          "preconditions": [
+            "The device is running and reachable over its access point."
+          ],
+          "procedure": [
+            "Request the status endpoint.",
+            "Parse the response as JSON and inspect the fields representing uptime, free memory, and connected-client count."
+          ],
+          "expected": "The response includes all three status values, and each value is numeric and nonnegative.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-013",
+          "verifiability": "hardware",
+          "criterion": "An HTTP GET request to / returns the web UI rather than an error response.",
+          "observable": "The HTTP response status and body for GET /",
+          "observable_kind": "log_output",
+          "preconditions": [
+            "The device is running its control HTTP server and is reachable over the network."
+          ],
+          "procedure": [
+            "Send an HTTP GET request to / on the device.",
+            "Inspect the response status and body."
+          ],
+          "expected": "The response status is successful (2xx), and the body contains the web UI document.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-016",
+          "verifiability": "hardware",
+          "criterion": "An HTTP GET request to /status returns parseable JSON containing settings and system-status data.",
+          "observable": "The HTTP response body for GET /status",
+          "observable_kind": "log_output",
+          "preconditions": [
+            "The device is running its control HTTP server and is reachable over the network."
+          ],
+          "procedure": [
+            "Send an HTTP GET request to /status.",
+            "Parse the response body as JSON and inspect it for settings and system-status data."
+          ],
+          "expected": "The response is valid JSON and represents both settings and system-status data.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "FR-004",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST request to /reboot causes the device to restart.",
+          "observable": "The device's boot output or uptime after the POST request",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The device is running and reachable over the network.",
+            "Boot output or an uptime/status observation is available."
+          ],
+          "procedure": [
+            "Record the current boot state or uptime.",
+            "Send an HTTP POST request to /reboot.",
+            "Observe the device boot output or query its uptime after it becomes reachable again."
+          ],
+          "expected": "The device emits a new boot sequence or becomes reachable again with uptime reset to a value near zero.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-021",
+          "verifiability": "hardware",
+          "criterion": "The control HTTP server accepts connections on port 80.",
+          "observable": "A TCP connection attempt to the device on port 80",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The device is running and reachable on its network."
+          ],
+          "procedure": [
+            "Attempt to establish a TCP connection to the device's HTTP address on port 80."
+          ],
+          "expected": "The TCP connection to port 80 is accepted.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-021",
+          "verifiability": "hardware",
+          "criterion": "The control HTTP server has registered routes for /, /capture, /status, /control, /flash, /settings, /ota, and /reboot.",
+          "observable": "HTTP responses from requests to each listed route",
+          "observable_kind": "log_output",
+          "preconditions": [
+            "The device is running and reachable on port 80.",
+            "The HTTP method for each route is taken from the server's route registration."
+          ],
+          "procedure": [
+            "Send a request to each listed path using the method registered for that route and the minimum input needed to reach its handler.",
+            "Record each response, allowing input-validation errors from a reached handler."
+          ],
+          "expected": "Every listed path reaches its registered handler and does not return a route-not-found or method-not-allowed response.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-6",
+      "name": "Flash & Status LED Control",
+      "criteria": [
+        {
+          "requirement_id": "IF-008",
+          "verifiability": "inspection",
+          "criterion": "Flash control accepts 0% and 100% level requests, with the applied PWM duty equal to the requested level limited by the configured duty cap.",
+          "observable": "The flash-control function's return value and recorded/applied PWM duty in the fake PWM output.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The flash-control logic is callable on the host with a fake PWM output.",
+            "The configured duty cap is available to the test."
+          ],
+          "procedure": [
+            "Call flash control with a 0% level and record the applied duty.",
+            "Call flash control with a 100% level and record the applied duty.",
+            "Compare each applied duty with min(requested level, configured duty cap)."
+          ],
+          "expected": "Both boundary level requests are accepted; applied duty is 0% for the 0% request and min(100%, configured duty cap) for the 100% request.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-008",
+          "verifiability": "inspection",
+          "criterion": "Flash control changes the flash state to on and off when each state is requested.",
+          "observable": "The flash-control state recorded after each call using fake I/O.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The flash-control logic is callable on the host with fake I/O."
+          ],
+          "procedure": [
+            "Request flash on and inspect the resulting state.",
+            "Request flash off and inspect the resulting state."
+          ],
+          "expected": "The resulting state is on after the on request and off after the off request.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-008",
+          "verifiability": "inspection",
+          "criterion": "The flash-control logic turns the flash off when elapsed time reaches the configured auto-off timeout.",
+          "observable": "The flash state and fake PWM duty after advancing the test clock to the timeout.",
+          "observable_kind": "state",
+          "preconditions": [
+            "The flash-control logic accepts an injectable or controllable clock and fake PWM I/O.",
+            "The configured auto-off timeout is available to the test."
+          ],
+          "procedure": [
+            "Turn the flash on and record the start time.",
+            "Advance the fake clock to the configured timeout.",
+            "Run the flash-control update and inspect the flash state and PWM duty."
+          ],
+          "expected": "At elapsed time equal to the configured timeout, the flash state is off and PWM duty is 0%.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-012",
+          "verifiability": "hardware",
+          "criterion": "GPIO 33 is low when the status LED is asserted and high when it is deasserted.",
+          "observable": "The electrical level on GPIO 33, measured in asserted and deasserted status states.",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The ESP32_CAM board is powered and the status LED is connected to GPIO 33.",
+            "The firmware can be placed in asserted and deasserted status states."
+          ],
+          "procedure": [
+            "Place the firmware in the asserted status state and measure GPIO 33.",
+            "Place the firmware in the deasserted status state and measure GPIO 33."
+          ],
+          "expected": "GPIO 33 measures low when asserted and high when deasserted.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-018",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST to /flash changes the flash on/off state to the state requested in the request.",
+          "observable": "The flash output state on GPIO 4 after the HTTP request.",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The ESP32_CAM is running the firmware and reachable over HTTP.",
+            "The request body uses the /flash handler's defined request format."
+          ],
+          "procedure": [
+            "POST a request to /flash that requests flash on and verify the flash output.",
+            "POST a request to /flash that requests flash off and verify the flash output."
+          ],
+          "expected": "GPIO 4 indicates flash on after the on request and flash off after the off request.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-018",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST to /flash applies the requested flash PWM level, subject to the configured duty cap.",
+          "observable": "The PWM duty on GPIO 4 after the HTTP request.",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The ESP32_CAM is running the firmware and reachable over HTTP.",
+            "The request body uses the /flash handler's defined request format.",
+            "The configured duty cap is known, and the requested test level does not exceed it."
+          ],
+          "procedure": [
+            "POST a request to /flash containing a PWM level within the configured cap.",
+            "Measure the resulting PWM duty on GPIO 4."
+          ],
+          "expected": "The measured duty corresponds to the requested percentage level.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-022",
+          "verifiability": "inspection",
+          "criterion": "The firmware configuration assigns the flash output to GPIO 4 and configures LEDC as its PWM source.",
+          "observable": "The GPIO assignment and LEDC configuration in the firmware source or build configuration.",
+          "observable_kind": "artifact",
+          "preconditions": [],
+          "procedure": [
+            "Inspect the flash GPIO assignment.",
+            "Inspect the PWM peripheral configuration and the flash output's connection to it."
+          ],
+          "expected": "The flash output is assigned to GPIO 4 and uses LEDC PWM.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "IF-022",
+          "verifiability": "hardware",
+          "criterion": "A nonzero flash level produces a PWM signal on GPIO 4.",
+          "observable": "The electrical waveform on GPIO 4 while a nonzero flash level is commanded.",
+          "observable_kind": "signal",
+          "preconditions": [
+            "The ESP32_CAM is powered and the flash LED is connected to GPIO 4.",
+            "The firmware is running and a nonzero flash level is commanded."
+          ],
+          "procedure": [
+            "Command a nonzero flash level.",
+            "Observe GPIO 4 with an oscilloscope or logic analyzer."
+          ],
+          "expected": "GPIO 4 shows a repeating PWM waveform with both high and low portions.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    },
+    {
+      "id": "cat-7",
+      "name": "OTA Firmware Update & Validation",
+      "criteria": [
+        {
+          "requirement_id": "FR-003",
+          "verifiability": "target",
+          "criterion": "Submitting an incomplete, corrupt, or target-incompatible OTA image does not select that image as the active boot image.",
+          "observable": "The active OTA boot partition and the firmware version reported after reboot",
+          "observable_kind": "state",
+          "preconditions": [
+            "A known-good firmware image is installed and bootable.",
+            "An incomplete, corrupt, or image-for-another-target test image is available."
+          ],
+          "procedure": [
+            "Record the installed firmware version and active boot partition.",
+            "Submit each invalid test image through the OTA update path.",
+            "Reboot the device and read the active boot partition and reported firmware version."
+          ],
+          "expected": "For every invalid test image, the previously installed partition remains active and the device reports the previously installed firmware version.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "FR-003",
+          "verifiability": "target",
+          "criterion": "After an OTA image validation failure, the device boots the firmware that was installed before the update attempt.",
+          "observable": "The firmware version reported after reboot following a validation failure",
+          "observable_kind": "state",
+          "preconditions": [
+            "A known-good firmware image is installed and bootable.",
+            "A test image that causes OTA validation to fail is available."
+          ],
+          "procedure": [
+            "Record the installed firmware version.",
+            "Submit the test image and confirm the update fails validation.",
+            "Reboot the device and read the firmware version."
+          ],
+          "expected": "The device boots and reports the version recorded before the update attempt.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "FR-003",
+          "verifiability": "target",
+          "criterion": "After an OTA flash-write failure, the device boots the firmware that was installed before the update attempt.",
+          "observable": "The firmware version reported after reboot following a flash-write failure",
+          "observable_kind": "state",
+          "preconditions": [
+            "A known-good firmware image is installed and bootable.",
+            "The target test setup can induce or inject a flash-write failure during OTA writing."
+          ],
+          "procedure": [
+            "Record the installed firmware version.",
+            "Start an OTA update and induce a flash-write failure before the update completes.",
+            "Reboot the device and read the firmware version."
+          ],
+          "expected": "The device boots and reports the version recorded before the update attempt.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        },
+        {
+          "requirement_id": "FR-005",
+          "verifiability": "hardware",
+          "criterion": "An HTTP POST to `/ota` delivers the submitted firmware image to the OTA update path.",
+          "observable": "The OTA update path's received image bytes for the HTTP POST request",
+          "observable_kind": "state",
+          "preconditions": [
+            "The device is running and reachable over its network interface.",
+            "A firmware image suitable for the target is available."
+          ],
+          "procedure": [
+            "Record the firmware image bytes to be submitted.",
+            "Send those bytes in an HTTP POST request to `/ota` on the device.",
+            "Inspect the bytes received by the OTA update path."
+          ],
+          "expected": "The OTA update path receives the same image bytes, in the same order, as those submitted in the POST request.",
+          "source": "explicit",
+          "rationale": "",
+          "blocked_reason": null,
+          "review_state": "accepted",
+          "user_note": null,
+          "superseded_criterion": null
+        }
+      ]
+    }
+  ]
+}

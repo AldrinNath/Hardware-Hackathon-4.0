@@ -1,0 +1,10 @@
+{
+  "schema_version": "3.0.0",
+  "view": "sequence",
+  "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+  "graph_version": 3,
+  "generated_at_ms": 1797608379100,
+  "mermaid": "sequenceDiagram\n  participant Boot as app_main\n  participant App as app_start\n  participant Net as network_service\n  participant Platform as network_platform\n  participant AP as ESP-IDF SoftAP\n  participant Flash as flash_monitor_task\n  participant PWM as GPIO4 flash LED\n  participant HTTP as camera_http\n  participant Camera as camera_service\n  participant Sensor as ESP32 camera\n\n  Boot->>App: app_start\n  App->>Net: network_service_start with ESP32_Cam_AP\n  Net->>Platform: platform_network_start\n  Platform->>AP: Configure WPA2 SoftAP and start Wi-Fi\n  App->>Flash: flash_port_init#59; create flash_monitor_task\n  App->>Camera: camera_service_init\n  Camera->>Sensor: esp_camera_init and sensor setup\n  App->>HTTP: camera_http_start\n\n  loop Flash worker polls every 20 ms\n    Flash->>Flash: xQueueReceive and flash_service_tick\n    alt Flash command received\n      HTTP->>HTTP: Handle /capture or /flash request\n      HTTP->>Flash: flash_port_command\n      Flash->>PWM: Apply capped duty with LEDC\n      Flash-->>HTTP: Return command acknowledgement\n      opt Capture request\n        HTTP->>Camera: camera_service_acquire\n        Camera->>Sensor: Acquire JPEG frame\n        Sensor-->>Camera: Return frame lease\n        Camera-->>HTTP: Validated JPEG frame\n        HTTP->>Flash: flash_port_command off\n        Flash->>PWM: Set duty to zero\n        Flash-->>HTTP: Return shutoff acknowledgement\n        HTTP-->>HTTP: Send image/jpeg response\n        HTTP->>Camera: camera_service_release\n      end\n    else No command before poll timeout\n      Flash->>Flash: Continue after timeout\n    end\n  end",
+  "title": "Sequence Diagram",
+  "authored_by_model": true
+}
