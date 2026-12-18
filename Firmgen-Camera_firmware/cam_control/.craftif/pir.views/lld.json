@@ -1,0 +1,22 @@
+{
+  "schema_version": "3.0.0",
+  "view": "lld",
+  "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+  "graph_version": 3,
+  "generated_at_ms": 1797608379100,
+  "mermaid": "flowchart TD\n  subgraph FlashMonitorTask[\"flash_monitor_task\"]\n    wait[\"Wait for command or poll timeout<br/>firmware/platforms/esp32/flash_platform.c:48\"]\n    tick[\"Expire timed flash state<br/>firmware/platforms/esp32/flash_platform.c:51\"]\n    changed{\"Duty changed — firmware/platforms/esp32/flash_platform.c:53\"}\n    auto_pwm[\"Apply auto-off PWM duty<br/>firmware/platforms/esp32/flash_platform.c:55\"]\n    received{\"Command received — firmware/platforms/esp32/flash_platform.c:59\"}\n    command[\"Apply capped command state<br/>firmware/platforms/esp32/flash_platform.c:61\"]\n    success{\"Command and PWM succeeded — firmware/platforms/esp32/flash_platform.c:63\"}\n    command_pwm[\"Apply requested PWM duty<br/>firmware/platforms/esp32/flash_platform.c:64\"]\n    fallback[\"Reset state and apply inactive duty<br/>firmware/platforms/esp32/flash_platform.c:70\"]\n    reply[\"Send command acknowledgement<br/>firmware/platforms/esp32/flash_platform.c:74\"]\n\n    wait --> tick\n    tick --> changed\n    changed -->|yes| auto_pwm\n    changed -->|no| received\n    auto_pwm --> received\n    received -->|yes| command\n    received -->|no| wait\n    command --> success\n    success -->|yes| command_pwm\n    success -->|no| fallback\n    command_pwm --> reply\n    fallback --> reply\n    reply -->|20 ms poll| wait\n  end",
+  "title": "Low-Level Design (Firmware Workflow)",
+  "node_notes": {
+    "command_pwm": "For a successful command, the worker writes the resulting duty to the LEDC channel. `apply_duty` uses `ledc_set_duty` and `ledc_update_duty` in `firmware/platforms/esp32/flash_platform.c`.",
+    "auto_pwm": "When the duty changes, the worker applies the current state to the LEDC output and records the applied value. The conditional update is in `firmware/platforms/esp32/flash_platform.c`.",
+    "tick": "Each worker iteration checks whether the flash-on deadline has expired before handling a newly received command. The call to `flash_service_tick` is in `firmware/platforms/esp32/flash_platform.c`.",
+    "changed": "This branch detects whether deadline processing changed the logical output duty since the last applied value. The comparison in `flash_monitor_task` decides whether to update PWM for auto-off.",
+    "command": "The worker applies the request to its private flash state using the portable cap and timeout policy. The call to `flash_service_command` is in `firmware/platforms/esp32/flash_platform.c`.",
+    "success": "The worker checks the command result and PWM application result before acknowledging success. Failed work follows the inactive fallback path in `flash_monitor_task`.",
+    "reply": "The worker sends the success result to the replies queue for the synchronous caller. The queue send and acknowledgement log are in `firmware/platforms/esp32/flash_platform.c`.",
+    "received": "This branch separates a queue timeout from a real command, so acknowledgements and command processing happen only for received work. It tests the result of `xQueueReceive` in `flash_monitor_task`.",
+    "fallback": "On command or PWM failure, the worker resets its state and attempts to set duty to zero. This recovery path is in `firmware/platforms/esp32/flash_platform.c`.",
+    "wait": "The worker blocks for a command or until its queue receive poll interval expires. The receive timeout uses `APP_FLASH_POLL_MS`, configured as 20 ms in `firmware/configs/app_config.h`."
+  },
+  "authored_by_model": true
+}

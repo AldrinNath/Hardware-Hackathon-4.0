@@ -1,0 +1,25 @@
+{
+  "schema": "firmgen.build/1",
+  "source_fingerprint": "865facc1355fe14179a8298f87aaf989ec0f6c7923fac848e5d6cf592d19d9f8",
+  "image": "build/cam_control.elf",
+  "image_sha256": "b2cc953b665c8823e46c9e046ec67fe66199fd6be3a9483b81d319ef8f4a6d50",
+  "platform": "espidf",
+  "configuration": "C:\\Users\\lenovo\\Downloads\\06_ESP-IDF\\esp-idf-release-v5.5",
+  "compile_database_sha256": "43feec6205a59cd3bdf53c52d221bf5d90741cf5b6aa02852ab82cb27d32ba3b",
+  "metadata_hashes": {
+    "build/CMakeCache.txt": "ad5634b3fb10ee7c83365c001eb2519d8951d7e335d94291af7e4ea2e9f9a6c0",
+    "build/CMakeFiles/3.30.2/CMakeCCompiler.cmake": "192b347abe700d1affa97aa73df1050de35bd36885b79bc11a598b868ad66362",
+    "build/bootloader/bootloader.bin": "fc00947999ebf88bfc52e73b3ce3e447779c714fe607134a2937e4a126802d6b",
+    "build/cam_control.bin": "ff3699bd67f538679fbab4f2fa9e671009ea0282d66b445a98a7c0e523b9bd18",
+    "build/compile_commands.json": "43feec6205a59cd3bdf53c52d221bf5d90741cf5b6aa02852ab82cb27d32ba3b",
+    "build/flasher_args.json": "ba429840d1090ff5362b19ea933cb9565acdf6e2b4c1ed1c8d4e6f16b9cdb632",
+    "build/ota_data_initial.bin": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+    "build/partition_table/partition-table.bin": "a15423dab4193edb7c192d77f5c10ff879068d7a3b2be6ef7d1ed56a89151d5b",
+    "build/project_description.json": "236990aca7135ab2279bdebe27ac7310fd111fd3fab23ccedfd8d14819708e85"
+  },
+  "compiler_facts": [
+    "set(CMAKE_C_COMPILER \"C:/Users/lenovo/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc.exe\")",
+    "set(CMAKE_C_COMPILER_ID \"GNU\")",
+    "set(CMAKE_C_COMPILER_VERSION \"14.2.0\")"
+  ]
+}

@@ -1,0 +1,1535 @@
+{
+  "schema_version": "2.1.0",
+  "id": "pir_cam_control",
+  "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+  "provenance": {
+    "project_path": "C:\\Users\\lenovo\\Downloads\\FirmGen\\esp32_cam\\cam_control",
+    "chat_id": "0186da15-35bb-404a-a04e-2fc7b58f457d",
+    "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+    "generated_at_ms": 1797608335046,
+    "analyzer_version": "pir_maker-static-0.15.1",
+    "analyzed_files": [
+      "CMakeLists.txt",
+      "firmware/app/app.c",
+      "firmware/app/app.h",
+      "firmware/bsp/board.c",
+      "firmware/bsp/board.h",
+      "firmware/configs/app_config.h",
+      "firmware/configs/build_config.h",
+      "firmware/configs/feature_config.h",
+      "firmware/configs/platform_config.h",
+      "firmware/interfaces/camera_port.h",
+      "firmware/interfaces/flash_port.h",
+      "firmware/interfaces/ota_port.h",
+      "firmware/interfaces/platform_if.h",
+      "firmware/interfaces/settings_port.h",
+      "firmware/osal/osal.h",
+      "firmware/platforms/esp32/camera_http.c",
+      "firmware/platforms/esp32/camera_platform.c",
+      "firmware/platforms/esp32/flash_platform.c",
+      "firmware/platforms/esp32/network_platform.c",
+      "firmware/platforms/esp32/osal_freertos.c",
+      "firmware/platforms/esp32/ota_http.h",
+      "firmware/platforms/esp32/ota_platform.c",
+      "firmware/platforms/esp32/settings_storage.c",
+      "firmware/platforms/esp32/web_ui.h",
+      "firmware/services/camera_service.c",
+      "firmware/services/camera_service.h",
+      "firmware/services/flash_service.c",
+      "firmware/services/flash_service.h",
+      "firmware/services/network_service.c",
+      "firmware/services/network_service.h",
+      "firmware/services/settings_service.c",
+      "firmware/services/settings_service.h",
+      "firmware/utils/helpers/helpers.h",
+      "firmware/utils/logger/logger.c",
+      "firmware/utils/logger/logger.h",
+      "main/CMakeLists.txt",
+      "main/entry.c",
+      "main/firmgen_sources.cmake",
+      "main/idf_component.yml",
+      "sdkconfig",
+      "sdkconfig.defaults"
+    ],
+    "file_hashes": {
+      "firmware/interfaces/flash_port.h": "ccc507b781e3e49f98f7d5f65f135067",
+      "main/CMakeLists.txt": "21f0701dc5a30fbb29eca21a063df96f",
+      "firmware/services/camera_service.c": "7933593212ae93fa751381e7e2169076",
+      "firmware/configs/app_config.h": "7cd39733f8048f7adc40ea7a6fc605f0",
+      "firmware/utils/logger/logger.c": "8e992fef35c9a4678ec38e60902d741d",
+      "firmware/app/app.c": "d3c8015c2cc1222500735bc69b09b98d",
+      "firmware/platforms/esp32/settings_storage.c": "5f977c5b2b0d4f6b44f6d38d8b5226bf",
+      "firmware/platforms/esp32/camera_platform.c": "324d2f01c228abdc995dbd1a57da21e8",
+      "firmware/utils/helpers/helpers.h": "ec8b635b7e5b55f8aeb8f47c3ff34312",
+      "firmware/platforms/esp32/camera_http.c": "9b2f52ae387ceb2cb0eba97dbdc41bba",
+      "main/entry.c": "86aaa3bc61772628c601798f4d9dea56",
+      "firmware/services/network_service.h": "737c2520f64995fba6a63ba67eaad27c",
+      "main/firmgen_sources.cmake": "0aae212da26aa19f714236cda147f516",
+      "firmware/configs/feature_config.h": "08ef51c6dfb8aa157bd736ea8388e0ba",
+      "firmware/platforms/esp32/flash_platform.c": "d14cbef318e64803845169b22f432f0e",
+      "firmware/platforms/esp32/network_platform.c": "0a996444a1d98a5702930273c44e0d90",
+      "firmware/utils/logger/logger.h": "2c284c641c88c6a4fff52db62e8d1ea5",
+      "sdkconfig": "8174d27b143ab6cf52efe74670482fe0",
+      "firmware/platforms/esp32/web_ui.h": "443833ca4fad150c2ccfd58d834115aa",
+      "firmware/configs/platform_config.h": "010b01144dbd2d3fb63f3053b158ab7a",
+      "firmware/platforms/esp32/ota_http.h": "901c1133afcaa7910e05d0671633b6b5",
+      "firmware/configs/build_config.h": "dd997e9a0a461df28c370a61963fd7e5",
+      "firmware/services/settings_service.h": "3e74cc0ced2a2b1ed18784eee0298b21",
+      "firmware/bsp/board.h": "33ec8190faa06ef9722450d4eefac0bc",
+      "firmware/bsp/board.c": "e630056f89563be97755fb3703f3a541",
+      "firmware/interfaces/settings_port.h": "f5b7f4ec0a2333b373dae042dcabbfca",
+      "firmware/platforms/esp32/osal_freertos.c": "abb2b4effe2b05141f8dc46c450ad43c",
+      "firmware/services/flash_service.c": "27ae1eb3d6f818b0509b62eb10cfdea7",
+      "firmware/platforms/esp32/ota_platform.c": "b344559e1e60e36719d34ff6d6ae1461",
+      "firmware/osal/osal.h": "9e93e5096d971aa31beb162503c0e4f3",
+      "firmware/services/settings_service.c": "192b7a06bc6cec3d6fc9433ebe5bd93e",
+      "firmware/app/app.h": "7d0d1b84c9640c49075b2feaaf12c8b3",
+      "main/idf_component.yml": "cd43f7a290dbb935a79480b65b677495",
+      "firmware/interfaces/camera_port.h": "fc67afc5d751337973e7984cdad5bba3",
+      "sdkconfig.defaults": "2e774bf7712d25bfca6be2285ca15347",
+      "firmware/services/flash_service.h": "cf3c0ad344238c98200a0ef941e546f0",
+      "firmware/services/network_service.c": "910cc01891f76bdd85d7aaf973b631fe",
+      "firmware/interfaces/platform_if.h": "89f03cd02ccc5058fcf625e30121d2db",
+      "firmware/services/camera_service.h": "0d2bcecb3732fac32e9334a74c8ede3d",
+      "firmware/interfaces/ota_port.h": "667423a3a34bc6e4427fdbaf864afbd7",
+      "CMakeLists.txt": "e59f1e9b848f43868f316566e110a034"
+    },
+    "board_id": "ESP32_CAM",
+    "target_chip": "esp32",
+    "config_hash": "sdkconfig.defaults:2e774bf7712d25bfca6be2285ca15347|sdkconfig:8174d27b143ab6cf52efe74670482fe0",
+    "feature_flags": "mode=hybrid;refine=true",
+    "platform": "esp32"
+  },
+  "approval": {
+    "status": "pending"
+  },
+  "nodes": [
+    {
+      "id": "boot",
+      "node_type": "system_init",
+      "label": "Boot / app_main",
+      "properties": {
+        "target": "esp32"
+      },
+      "source_refs": [
+        {
+          "file": "main/entry.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "main/entry.c"
+        ]
+      },
+      "editable_fields": [
+        "log_level"
+      ],
+      "layer": "system",
+      "ai_summary": "Bootstraps firmware startup and initializes core subsystems.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "flash_monitor",
+      "node_type": "rtos_task",
+      "label": "Task flash_monitor",
+      "properties": {
+        "task_name": "flash_monitor",
+        "priority": 5,
+        "stack_size": 4096,
+        "period_ms": 0.0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/flash_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "task_name",
+        "priority",
+        "stack_size",
+        "period_ms"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Executes RTOS loop logic for flash_monitor.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "wifi",
+      "node_type": "wifi_manager",
+      "label": "WiFi",
+      "properties": {
+        "mode": "station",
+        "ssid": "ESP32_Cam_AP",
+        "password": "12345678"
+      },
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/configs/app_config.h"
+        ]
+      },
+      "editable_fields": [
+        "ssid",
+        "password",
+        "mode"
+      ],
+      "layer": "network",
+      "ai_summary": "Manages Wi-Fi connectivity for SSID `ESP32_Cam_AP`.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "timer_node",
+      "node_type": "timer_node",
+      "label": "Timer",
+      "properties": {
+        "timer_name": "periodic_timer",
+        "period_ms": 1000.0,
+        "auto_reload": true
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/camera_http.c"
+        ]
+      },
+      "editable_fields": [
+        "timer_name",
+        "period_ms",
+        "auto_reload"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Schedules periodic callbacks for time-based workflow.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "mqtt",
+      "node_type": "mqtt_client",
+      "label": "MQTT",
+      "properties": {
+        "broker_url": "/stream",
+        "qos": 0
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/camera_http.c"
+        ]
+      },
+      "editable_fields": [
+        "broker_url",
+        "topic",
+        "client_id",
+        "qos"
+      ],
+      "layer": "network",
+      "ai_summary": "Handles MQTT broker communication and message routing.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "camera_capture",
+      "node_type": "camera_capture",
+      "label": "Camera Capture",
+      "properties": {
+        "interface": "dvp",
+        "frame_width": 640,
+        "frame_height": 480,
+        "fps": 15
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/camera_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "interface",
+        "frame_width",
+        "frame_height",
+        "fps"
+      ],
+      "layer": "physical",
+      "ai_summary": "Captures image frames from the configured camera interface.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "pwm_output",
+      "node_type": "pwm_output",
+      "label": "PWM Output",
+      "properties": {
+        "frequency_hz": 5000,
+        "resolution_bits": 13
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/flash_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "pin",
+        "frequency_hz",
+        "resolution_bits"
+      ],
+      "layer": "physical",
+      "ai_summary": "Generates PWM output for actuator control.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "storage_manager",
+      "node_type": "storage_manager",
+      "label": "Storage Manager",
+      "properties": {
+        "backend": "nvs",
+        "namespace": "app"
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/network_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/network_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "backend",
+        "namespace"
+      ],
+      "layer": "system",
+      "ai_summary": "Persists runtime state and configuration data.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "event_handler",
+      "node_type": "event_handler",
+      "label": "Event Handler",
+      "properties": {
+        "event_id": -1
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/network_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/network_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "event_base",
+        "event_id"
+      ],
+      "layer": "runtime",
+      "ai_summary": "Queues and dispatches asynchronous firmware events.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    },
+    {
+      "id": "ota_update",
+      "node_type": "ota_update",
+      "label": "OTA Update",
+      "properties": {
+        "partition_label": "ota_1"
+      },
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/ota_platform.c",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "sync": {
+        "state": "synced",
+        "last_synced_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7"
+      },
+      "ownership": {
+        "primary_files": [
+          "firmware/platforms/esp32/ota_platform.c"
+        ]
+      },
+      "editable_fields": [
+        "partition_label",
+        "url"
+      ],
+      "layer": "system",
+      "ai_summary": "Performs over-the-air firmware update operations.",
+      "confidence": 1.0,
+      "authority": "agent",
+      "semantic_tags": [],
+      "dependencies": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_boot_flash_monitor_spawns",
+      "source_node_id": "boot",
+      "target_node_id": "flash_monitor",
+      "kind": "execution",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 100,
+          "symbol": "flash_monitor",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "spawns",
+      "validated": false
+    },
+    {
+      "id": "e_boot_wifi_starts",
+      "source_node_id": "boot",
+      "target_node_id": "wifi",
+      "kind": "network",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/configs/app_config.h",
+          "symbol": "WiFi",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "starts",
+      "validated": false
+    },
+    {
+      "id": "e_boot_timer_node_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "timer_node",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "symbol": "Timer",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_mqtt_starts",
+      "source_node_id": "boot",
+      "target_node_id": "mqtt",
+      "kind": "network",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "symbol": "MQTT",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "starts",
+      "validated": false
+    },
+    {
+      "id": "e_boot_camera_capture_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "camera_capture",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_platform.c",
+          "symbol": "Camera Capture",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_pwm_output_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "pwm_output",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "symbol": "PWM Output",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_storage_manager_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "storage_manager",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/network_platform.c",
+          "symbol": "Storage Manager",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_event_handler_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "event_handler",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/network_platform.c",
+          "symbol": "Event Handler",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_boot_ota_update_initializes",
+      "source_node_id": "boot",
+      "target_node_id": "ota_update",
+      "kind": "dependency",
+      "confidence": 1.0,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/ota_platform.c",
+          "symbol": "OTA Update",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "initializes",
+      "validated": false
+    },
+    {
+      "id": "e_wifi_starts_camera_http",
+      "source_node_id": "wifi",
+      "target_node_id": "camera_capture",
+      "kind": "network",
+      "confidence": 0.94,
+      "source_refs": [
+        {
+          "file": "firmware/app/app.c",
+          "symbol": "app_start",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "starts",
+      "validated": false
+    },
+    {
+      "id": "e_wifi_publishes_events",
+      "source_node_id": "wifi",
+      "target_node_id": "event_handler",
+      "kind": "event",
+      "confidence": 0.91,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/network_platform.c",
+          "symbol": "network_event",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "publishes",
+      "validated": false
+    },
+    {
+      "id": "e_flash_monitor_drives_pwm",
+      "source_node_id": "flash_monitor",
+      "target_node_id": "pwm_output",
+      "kind": "hardware",
+      "confidence": 0.98,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "symbol": "flash_monitor_task",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "symbol": "apply_duty",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "drives",
+      "validated": false
+    },
+    {
+      "id": "e_camera_capture_drives_pwm",
+      "source_node_id": "camera_capture",
+      "target_node_id": "pwm_output",
+      "kind": "hardware",
+      "confidence": 0.94,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "symbol": "capture_handler",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "symbol": "flash_port_command",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "drives",
+      "validated": false
+    },
+    {
+      "id": "e_camera_capture_reads_storage",
+      "source_node_id": "camera_capture",
+      "target_node_id": "storage_manager",
+      "kind": "data",
+      "confidence": 0.91,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_platform.c",
+          "symbol": "camera_port_init",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/settings_storage.c",
+          "symbol": "settings_port_load",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "reads",
+      "validated": false
+    },
+    {
+      "id": "e_ota_starts_activation_timer",
+      "source_node_id": "ota_update",
+      "target_node_id": "timer_node",
+      "kind": "ota",
+      "confidence": 0.96,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/ota_platform.c",
+          "symbol": "ota_http_upload",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/ota_platform.c",
+          "symbol": "activate_candidate",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "starts",
+      "validated": false
+    },
+    {
+      "id": "e_camera_starts_reboot_timer",
+      "source_node_id": "camera_capture",
+      "target_node_id": "timer_node",
+      "kind": "execution",
+      "confidence": 0.89,
+      "source_refs": [
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "symbol": "reboot_handler",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        },
+        {
+          "file": "firmware/platforms/esp32/camera_http.c",
+          "symbol": "reboot_callback",
+          "confidence": 1.0,
+          "inferred_by": "static"
+        }
+      ],
+      "semantic_label": "starts",
+      "validated": false
+    }
+  ],
+  "layers": {
+    "physical": [
+      "camera_capture",
+      "pwm_output"
+    ],
+    "runtime": [
+      "flash_monitor",
+      "timer_node",
+      "event_handler"
+    ],
+    "network": [
+      "wifi",
+      "mqtt"
+    ],
+    "system": [
+      "boot",
+      "storage_manager",
+      "ota_update"
+    ]
+  },
+  "partitions": [],
+  "components": [
+    {
+      "id": "main",
+      "path": "main/CMakeLists.txt",
+      "requires": [
+        "app_update",
+        "esp_http_server",
+        "esp_driver_gpio",
+        "esp_timer",
+        "esp_wifi",
+        "esp_event",
+        "nvs_flash",
+        "freertos",
+        "log"
+      ],
+      "source_files": []
+    }
+  ],
+  "modules": [
+    {
+      "id": "app",
+      "label": "app",
+      "path": "app",
+      "kind": "application",
+      "files": [
+        "firmware/app/app.c",
+        "firmware/app/app.h"
+      ]
+    },
+    {
+      "id": "bsp",
+      "label": "bsp",
+      "path": "bsp",
+      "kind": "board",
+      "files": [
+        "firmware/bsp/board.c",
+        "firmware/bsp/board.h"
+      ]
+    },
+    {
+      "id": "configs",
+      "label": "configs",
+      "path": "configs",
+      "kind": "configuration",
+      "files": [
+        "firmware/configs/app_config.h",
+        "firmware/configs/build_config.h",
+        "firmware/configs/feature_config.h",
+        "firmware/configs/platform_config.h"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "label": "interfaces",
+      "path": "interfaces",
+      "kind": "module",
+      "files": [
+        "firmware/interfaces/camera_port.h",
+        "firmware/interfaces/flash_port.h",
+        "firmware/interfaces/ota_port.h",
+        "firmware/interfaces/platform_if.h",
+        "firmware/interfaces/settings_port.h"
+      ]
+    },
+    {
+      "id": "main",
+      "label": "main",
+      "path": "main",
+      "kind": "entrypoint",
+      "files": [
+        "main/entry.c"
+      ]
+    },
+    {
+      "id": "osal",
+      "label": "osal",
+      "path": "osal",
+      "kind": "abstraction",
+      "files": [
+        "firmware/osal/osal.h"
+      ]
+    },
+    {
+      "id": "platforms_esp32",
+      "label": "platforms/esp32",
+      "path": "platforms/esp32",
+      "kind": "platform",
+      "files": [
+        "firmware/platforms/esp32/camera_http.c",
+        "firmware/platforms/esp32/camera_platform.c",
+        "firmware/platforms/esp32/flash_platform.c",
+        "firmware/platforms/esp32/network_platform.c",
+        "firmware/platforms/esp32/osal_freertos.c",
+        "firmware/platforms/esp32/ota_http.h",
+        "firmware/platforms/esp32/ota_platform.c",
+        "firmware/platforms/esp32/settings_storage.c",
+        "firmware/platforms/esp32/web_ui.h"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "services",
+      "path": "services",
+      "kind": "module",
+      "files": [
+        "firmware/services/camera_service.c",
+        "firmware/services/camera_service.h",
+        "firmware/services/flash_service.c",
+        "firmware/services/flash_service.h",
+        "firmware/services/network_service.c",
+        "firmware/services/network_service.h",
+        "firmware/services/settings_service.c",
+        "firmware/services/settings_service.h"
+      ]
+    },
+    {
+      "id": "utils_helpers",
+      "label": "utils/helpers",
+      "path": "utils/helpers",
+      "kind": "utility",
+      "files": [
+        "firmware/utils/helpers/helpers.h"
+      ]
+    },
+    {
+      "id": "utils_logger",
+      "label": "utils/logger",
+      "path": "utils/logger",
+      "kind": "utility",
+      "files": [
+        "firmware/utils/logger/logger.c",
+        "firmware/utils/logger/logger.h"
+      ]
+    }
+  ],
+  "module_deps": [
+    {
+      "from": "app",
+      "to": "bsp",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 11,
+      "symbol": "board.h"
+    },
+    {
+      "from": "app",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 5,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "app",
+      "to": "interfaces",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 9,
+      "symbol": "flash_port.h"
+    },
+    {
+      "from": "app",
+      "to": "services",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 6,
+      "symbol": "network_service.h"
+    },
+    {
+      "from": "app",
+      "to": "utils_logger",
+      "via": "include",
+      "file": "firmware/app/app.c",
+      "line": 8,
+      "symbol": "logger.h"
+    },
+    {
+      "from": "bsp",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/bsp/board.h",
+      "line": 10,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "interfaces",
+      "to": "services",
+      "via": "include",
+      "file": "firmware/interfaces/camera_port.h",
+      "line": 6,
+      "symbol": "camera_service.h"
+    },
+    {
+      "from": "main",
+      "to": "app",
+      "via": "include",
+      "file": "main/entry.c",
+      "line": 2,
+      "symbol": "app.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "bsp",
+      "via": "include",
+      "file": "firmware/platforms/esp32/flash_platform.c",
+      "line": 7,
+      "symbol": "board.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/platforms/esp32/camera_http.c",
+      "line": 14,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "interfaces",
+      "via": "include",
+      "file": "firmware/platforms/esp32/camera_http.c",
+      "line": 5,
+      "symbol": "camera_port.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "osal",
+      "via": "include",
+      "file": "firmware/platforms/esp32/osal_freertos.c",
+      "line": 1,
+      "symbol": "osal.h"
+    },
+    {
+      "from": "platforms_esp32",
+      "to": "services",
+      "via": "include",
+      "file": "firmware/platforms/esp32/camera_http.c",
+      "line": 4,
+      "symbol": "camera_service.h"
+    },
+    {
+      "from": "services",
+      "to": "configs",
+      "via": "include",
+      "file": "firmware/services/flash_service.c",
+      "line": 5,
+      "symbol": "app_config.h"
+    },
+    {
+      "from": "services",
+      "to": "interfaces",
+      "via": "include",
+      "file": "firmware/services/camera_service.c",
+      "line": 5,
+      "symbol": "camera_port.h"
+    }
+  ],
+  "task_flows": [
+    {
+      "task_node_id": "flash_monitor",
+      "task_label": "flash_monitor",
+      "entry_fn": "flash_monitor_task",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Task flash_monitor_task",
+          "kind": "entry",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 44
+        },
+        {
+          "id": "f2",
+          "label": "Loop forever",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 49
+        },
+        {
+          "id": "f3",
+          "label": "xQueueReceive(commands)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 52
+        },
+        {
+          "id": "f4",
+          "label": "esp_timer_get_time()",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 53
+        },
+        {
+          "id": "f5",
+          "label": "flash_service_tick(&state)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 54
+        },
+        {
+          "id": "f6",
+          "label": "(state.level_percent != applied)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 55
+        },
+        {
+          "id": "f7",
+          "label": "apply_duty(state.level_percent)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 57
+        },
+        {
+          "id": "f8",
+          "label": "ESP_LOGI(TAG)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 59
+        },
+        {
+          "id": "f9",
+          "label": "(received == pdTRUE)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 61
+        },
+        {
+          "id": "f10",
+          "label": "flash_service_command(&state)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 63
+        },
+        {
+          "id": "f11",
+          "label": "(success)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 64
+        },
+        {
+          "id": "f12",
+          "label": "apply_duty(state.level_percent)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 64
+        },
+        {
+          "id": "f13",
+          "label": "(success)",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 66
+        },
+        {
+          "id": "f14",
+          "label": "apply_duty(0U)",
+          "kind": "step",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 70
+        },
+        {
+          "id": "f15",
+          "label": "ESP_LOGE(TAG)",
+          "kind": "error",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 70
+        },
+        {
+          "id": "f16",
+          "label": "(xQueueSend(replies, &success, 0U) != p…",
+          "kind": "decision",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 73
+        },
+        {
+          "id": "f17",
+          "label": "ESP_LOGE(TAG)",
+          "kind": "error",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 74
+        },
+        {
+          "id": "f18",
+          "label": "ESP_LOGI(TAG)",
+          "kind": "output",
+          "file": "firmware/platforms/esp32/flash_platform.c",
+          "line": 75
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "f2",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f2",
+          "to": "f3",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f3",
+          "to": "f4",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f4",
+          "to": "f5",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f5",
+          "to": "f6",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f7",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f7",
+          "to": "f8",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f8",
+          "to": "f9",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f6",
+          "to": "f9",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f9",
+          "to": "f10",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f10",
+          "to": "f11",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f12",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f12",
+          "to": "f13",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f11",
+          "to": "f13",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f13",
+          "to": "f14",
+          "label": "no",
+          "loop_back": false
+        },
+        {
+          "from": "f14",
+          "to": "f15",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f13",
+          "to": "f16",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f15",
+          "to": "f16",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f17",
+          "label": "yes",
+          "loop_back": false
+        },
+        {
+          "from": "f17",
+          "to": "f18",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f16",
+          "to": "f18",
+          "label": "",
+          "loop_back": false
+        },
+        {
+          "from": "f18",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        },
+        {
+          "from": "f9",
+          "to": "f2",
+          "label": "next cycle",
+          "loop_back": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "headline": "10 nodes, 15 connections — valid",
+    "node_count": 10,
+    "edge_count": 15,
+    "warnings": []
+  },
+  "diagrams": {
+    "hld": {
+      "title": "High-Level Design",
+      "mermaid": "flowchart TD\n  subgraph Startup[\"Startup and SoftAP\"]\n    entry[\"Firmware entry<br/>main/entry.c:4\"]\n    app[\"Start services<br/>firmware/app/app.c:14\"]\n    network_service[\"Validate and start SoftAP<br/>firmware/services/network_service.c\"]\n    network_platform[\"Configure ESP-IDF SoftAP<br/>firmware/platforms/esp32/network_platform.c\"]\n    softap[\"Wi-Fi access point<br/>SSID ESP32_Cam_AP#59; channel 1\"]\n    network_nvs[\"Wi-Fi configuration record<br/>namespace cam_network#59; key ap_v1\"]\n  end\n\n  subgraph CameraControl[\"HTTP camera and control\"]\n    http[\"Serve camera and control routes<br/>firmware/platforms/esp32/camera_http.c\"]\n    camera_service[\"Validate and lease JPEG frames<br/>firmware/services/camera_service.c\"]\n    camera_platform[\"Own sensor and frame buffers<br/>firmware/platforms/esp32/camera_platform.c\"]\n    settings_storage[\"Persist camera settings<br/>firmware/platforms/esp32/settings_storage.c\"]\n    ui[\"Embedded control page<br/>firmware/platforms/esp32/web_ui.h\"]\n  end\n\n  subgraph BoardWiring[\"AI-Thinker ESP32-CAM wiring\"]\n    camera[\"Camera capture<br/>PWDN 32#59; XCLK 0#59; SIOD 26#59; SIOC 27#59; VSYNC 25#59; HREF 23#59; PCLK 22#59; D…\"]\n    flash_platform[\"Own flash PWM and worker<br/>firmware/platforms/esp32/flash_platform.c\"]\n    flash_service[\"Apply flash cap and timeout<br/>firmware/services/flash_service.c\"]\n    flash_led[\"Flash LED<br/>GPIO4#59; LEDC channel 1\"]\n    status_led[\"Status LED<br/>GPIO33#59; active-low\"]\n  end\n\n  subgraph PersistentStorage[\"Persistent records\"]\n    nvs[\"Non-volatile storage<br/>NVS\"]\n  end\n\n  entry -->|app_start| app\n  app -->|network_service_start| network_service\n  network_service -->|platform_network_start| network_platform\n  network_platform -->|esp_wifi_set_mode and esp_wifi_start| softap\n  network_platform -->|nvs_open cam_network#59; ap_v1| network_nvs\n  network_nvs -->|nvs_get_blob and nvs_set_blob| nvs\n  app -->|flash_port_init| flash_platform\n  flash_platform -->|xTaskCreate flash_monitor_task| flash_service\n  flash_platform -->|ledc_set_duty and ledc_update_duty| flash_led\n  flash_platform -->|gpio_set_level| status_led\n  app -->|camera_service_init and camera_http_start| camera_service\n  app -->|camera_http_start| http\n  softap -->|HTTP access at 192.168.4.1| http\n  http -->|embedded page response| ui\n  http -->|camera_service_acquire and release| camera_service\n  camera_service -->|camera_port_acquire and release| camera_platform\n  camera_platform -->|esp_camera_init and frame buffer API| camera\n  camera_platform -->|settings_port_load| settings_storage\n  http -->|settings_port_save| settings_storage\n  settings_storage -->|nvs_get_blob and nvs_set_blob#59; cam_settings/camera_v1| nvs\n  http -->|flash_port_command| flash_platform\n  flash_platform -->|flash_service_tick and flash_service_command| flash_service",
+      "authored_by_model": true,
+      "node_notes": {
+        "status_led": "The status indicator is on GPIO33 and is active-low on this board. Its polarity is declared in `firmware/bsp/board.h`, and `flash_platform.c` configures and drives the pin.",
+        "camera_service": "This service validates JPEG frame envelopes and manages the shared frame lease contract. Its acquire and release functions are implemented in `firmware/services/camera_service.c`.",
+        "camera": "The camera wiring includes the parallel data bus, synchronization signals, SCCB pins, and XCLK shown in the configuration. These GPIO assignments are defined in `firmware/configs/app_config.h` and supplied to `esp_camera_init` by `camera_platform.c`.",
+        "settings_storage": "This port loads and saves versioned, validated camera settings independently from Wi-Fi credentials. The implementation uses `cam_settings` and `camera_v1` in `firmware/platforms/esp32/settings_storage.c`.",
+        "softap": "The device exposes a WPA2 SoftAP using configured SSID `ESP32_Cam_AP` and channel 1. Its credentials and channel are defined in `firmware/configs/app_config.h`, and the platform configures AP mode in `network_platform.c`.",
+        "flash_service": "The portable policy caps requested flash duty and expires an active flash window. `flash_service_command` and `flash_service_tick` are implemented in `firmware/services/flash_service.c`.",
+        "app": "Application startup reports board and OTA identity, starts networking, then initializes flash, camera, and HTTP service. The order is defined by `app_start` in `firmware/app/app.c`.",
+        "http": "The ESP-IDF HTTP servers provide capture, stream, settings, flash, status, and control routes. `camera_http.c` starts the servers and dispatches requests to the relevant services and ports.",
+        "nvs": "Non-volatile storage is a step in this firmware's runtime flow. The cite NVS is the source evidence for it.",
+        "network_platform": "This ESP32 module initializes NVS, netif, Wi-Fi, AP configuration, and DHCP. It starts the AP with ESP-IDF Wi-Fi APIs in `firmware/platforms/esp32/network_platform.c`.",
+        "entry": "This ESP-IDF shim calls the application startup routine rather than owning device behavior. Its `app_main` call to `app_start` is in `main/entry.c`.",
+        "ui": "The page is embedded in firmware, so the SoftAP control interface does not require external assets or Internet access. Its HTML and JavaScript are defined by `web_ui` in `firmware/platforms/esp32/web_ui.h`.",
+        "flash_platform": "This ESP32 module owns the PWM worker, command queues, and status GPIO. It creates `flash_monitor_task`, drives LEDC, and sets the active-low status LED in `firmware/platforms/esp32/flash_platform.c`.",
+        "flash_led": "The flash LED is driven through LEDC channel 1 on GPIO4 at the configured PWM frequency. The pin and frequency are set in `app_config.h`, with channel setup and duty writes in `flash_platform.c`.",
+        "network_nvs": "The network platform restores or stores the AP configuration as the `ap_v1` blob in the `cam_network` namespace. That persistence path is implemented in `firmware/platforms/esp32/network_platform.c`.",
+        "network_service": "This portable service validates the SoftAP configuration before delegating startup. `network_service_start` calls `platform_network_start` in `firmware/services/network_service.c`.",
+        "camera_platform": "The ESP32 camera port configures the sensor, serializes access, and owns frame buffers. It calls `esp_camera_init` and the camera frame-buffer APIs in `firmware/platforms/esp32/camera_platform.c`."
+      },
+      "fallback_mermaid": "flowchart TD\n    subgraph hld_lane_utility[\"Utilities\"]\n        utils_helpers[\"utils/helpers<br/>utility · 1 file\"]\n        utils_logger[\"utils/logger<br/>utility · 2 files\"]\n    end\n    subgraph hld_lane_hardware[\"Hardware\"]\n        hw_camera_capture[\"Camera Capture<br/>camera_capture\"]\n        hw_pwm_output[\"PWM Output<br/>pwm_output\"]\n    end\n    subgraph hld_lane_network[\"Network\"]\n        net_mqtt(\"MQTT<br/>/stream\")\n        net_wifi(\"WiFi<br/>wifi\")\n    end\n    main([\"main<br/>entrypoint · 1 file\"])\n    app[\"app<br/>application · 2 files\"]\n    platforms_esp32[[\"platforms/esp32<br/>platform · 9 files\"]]\n    bsp[\"bsp<br/>board · 2 files\"]\n    osal[\"osal<br/>abstraction · 1 file\"]\n    configs[(\"configs<br/>configuration · 4 files\")]\n    interfaces[\"interfaces<br/>module · 5 files\"]\n    services[\"services<br/>module · 8 files\"]\n    sink_storage_manager[(\"Storage Manager<br/>nvs\")]\n    app -->|board.h| bsp\n    app -->|app_config.h| configs\n    app -->|flash_port.h| interfaces\n    app -->|network_service.h| services\n    app -->|logger.h| utils_logger\n    bsp -->|app_config.h| configs\n    interfaces -->|camera_service.h| services\n    main -->|app.h| app\n    platforms_esp32 -->|board.h| bsp\n    platforms_esp32 -->|app_config.h| configs\n    platforms_esp32 -->|camera_port.h| interfaces\n    platforms_esp32 -->|osal.h| osal\n    platforms_esp32 -->|camera_service.h| services\n    services -->|app_config.h| configs\n    services -->|camera_port.h| interfaces\n    main -->|writes| sink_storage_manager\n    app -->|drives| hw_camera_capture\n    app -->|drives| hw_pwm_output\n    app -->|publishes| net_mqtt\n    app -->|publishes| net_wifi\n    classDef hldEntrypoint fill:#1f6feb,stroke:#4c8dff,color:#ffffff,stroke-width:2px\n    classDef hldApplication fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    classDef hldDriver fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef hldPlatform fill:#2b1f3a,stroke:#a97fe0,color:#e3d5f7,stroke-width:2px\n    classDef hldBoard fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef hldUtility fill:#22262b,stroke:#8b949e,color:#d6dde5,stroke-width:2px\n    classDef hldConfiguration fill:#3a2f12,stroke:#d9a441,color:#f2e3c0,stroke-width:2px\n    classDef hldHardware fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef hldNetwork fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef hldSink fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    class main hldEntrypoint\n    class app hldApplication\n    class platforms_esp32 hldPlatform\n    class bsp hldBoard\n    class osal hldPlatform\n    class utils_helpers hldUtility\n    class utils_logger hldUtility\n    class configs hldConfiguration\n    class hw_camera_capture hldHardware\n    class hw_pwm_output hldHardware\n    class net_mqtt hldNetwork\n    class net_wifi hldNetwork\n    class sink_storage_manager hldSink"
+    },
+    "lld": {
+      "title": "Low-Level Design (Firmware Workflow)",
+      "mermaid": "flowchart TD\n  subgraph FlashMonitorTask[\"flash_monitor_task\"]\n    wait[\"Wait for command or poll timeout<br/>firmware/platforms/esp32/flash_platform.c:48\"]\n    tick[\"Expire timed flash state<br/>firmware/platforms/esp32/flash_platform.c:51\"]\n    changed{\"Duty changed — firmware/platforms/esp32/flash_platform.c:53\"}\n    auto_pwm[\"Apply auto-off PWM duty<br/>firmware/platforms/esp32/flash_platform.c:55\"]\n    received{\"Command received — firmware/platforms/esp32/flash_platform.c:59\"}\n    command[\"Apply capped command state<br/>firmware/platforms/esp32/flash_platform.c:61\"]\n    success{\"Command and PWM succeeded — firmware/platforms/esp32/flash_platform.c:63\"}\n    command_pwm[\"Apply requested PWM duty<br/>firmware/platforms/esp32/flash_platform.c:64\"]\n    fallback[\"Reset state and apply inactive duty<br/>firmware/platforms/esp32/flash_platform.c:70\"]\n    reply[\"Send command acknowledgement<br/>firmware/platforms/esp32/flash_platform.c:74\"]\n\n    wait --> tick\n    tick --> changed\n    changed -->|yes| auto_pwm\n    changed -->|no| received\n    auto_pwm --> received\n    received -->|yes| command\n    received -->|no| wait\n    command --> success\n    success -->|yes| command_pwm\n    success -->|no| fallback\n    command_pwm --> reply\n    fallback --> reply\n    reply -->|20 ms poll| wait\n  end",
+      "authored_by_model": true,
+      "node_notes": {
+        "command_pwm": "For a successful command, the worker writes the resulting duty to the LEDC channel. `apply_duty` uses `ledc_set_duty` and `ledc_update_duty` in `firmware/platforms/esp32/flash_platform.c`.",
+        "auto_pwm": "When the duty changes, the worker applies the current state to the LEDC output and records the applied value. The conditional update is in `firmware/platforms/esp32/flash_platform.c`.",
+        "tick": "Each worker iteration checks whether the flash-on deadline has expired before handling a newly received command. The call to `flash_service_tick` is in `firmware/platforms/esp32/flash_platform.c`.",
+        "changed": "This branch detects whether deadline processing changed the logical output duty since the last applied value. The comparison in `flash_monitor_task` decides whether to update PWM for auto-off.",
+        "command": "The worker applies the request to its private flash state using the portable cap and timeout policy. The call to `flash_service_command` is in `firmware/platforms/esp32/flash_platform.c`.",
+        "success": "The worker checks the command result and PWM application result before acknowledging success. Failed work follows the inactive fallback path in `flash_monitor_task`.",
+        "reply": "The worker sends the success result to the replies queue for the synchronous caller. The queue send and acknowledgement log are in `firmware/platforms/esp32/flash_platform.c`.",
+        "received": "This branch separates a queue timeout from a real command, so acknowledgements and command processing happen only for received work. It tests the result of `xQueueReceive` in `flash_monitor_task`.",
+        "fallback": "On command or PWM failure, the worker resets its state and attempts to set duty to zero. This recovery path is in `firmware/platforms/esp32/flash_platform.c`.",
+        "wait": "The worker blocks for a command or until its queue receive poll interval expires. The receive timeout uses `APP_FLASH_POLL_MS`, configured as 20 ms in `firmware/configs/app_config.h`."
+      },
+      "fallback_mermaid": "flowchart TD\n    lld_t0_f1([\"Task flash_monitor_task<br/>flash_platform.c:44\"])\n    lld_t0_f2[\"Loop forever<br/>flash_platform.c:49\"]\n    lld_t0_f3[\"xQueueReceive#40;commands#41;<br/>flash_platform.c:52\"]\n    lld_t0_f4[\"esp_timer_get_time#40;#41;<br/>flash_platform.c:53\"]\n    lld_t0_f5[\"flash_service_tick#40;&state#41;<br/>flash_platform.c:54\"]\n    lld_t0_f6{\"#40;state.level_percent != applied#41; — flash_platform.c:55\"}\n    lld_t0_f7[\"apply_duty#40;state.level_percent#41;<br/>flash_platform.c:57\"]\n    lld_t0_f8[\"ESP_LOGI#40;TAG#41;<br/>flash_platform.c:59\"]\n    lld_t0_f9{\"#40;received == pdTRUE#41; — flash_platform.c:61\"}\n    lld_t0_f10[\"flash_service_command#40;&state#41;<br/>flash_platform.c:63\"]\n    lld_t0_f11{\"#40;success#41; — flash_platform.c:64\"}\n    lld_t0_f12[\"apply_duty#40;state.level_percent#41;<br/>flash_platform.c:64\"]\n    lld_t0_f13{\"#40;success#41; — flash_platform.c:66\"}\n    lld_t0_f14[\"apply_duty#40;0U#41;<br/>flash_platform.c:70\"]\n    lld_t0_f15[\"ESP_LOGE#40;TAG#41;<br/>flash_platform.c:70\"]\n    lld_t0_f16{\"#40;xQueueSend#40;replies, &success, 0U#41; != p… — flash_platform.c:73\"}\n    lld_t0_f17[\"ESP_LOGE#40;TAG#41;<br/>flash_platform.c:74\"]\n    lld_t0_f18[\"ESP_LOGI#40;TAG#41;<br/>flash_platform.c:75\"]\n    lld_t0_f1 --> lld_t0_f2\n    lld_t0_f2 --> lld_t0_f3\n    lld_t0_f3 --> lld_t0_f4\n    lld_t0_f4 --> lld_t0_f5\n    lld_t0_f5 --> lld_t0_f6\n    lld_t0_f6 ==>|yes| lld_t0_f7\n    lld_t0_f7 --> lld_t0_f8\n    lld_t0_f8 --> lld_t0_f9\n    lld_t0_f6 --> lld_t0_f9\n    lld_t0_f9 ==>|yes| lld_t0_f10\n    lld_t0_f10 --> lld_t0_f11\n    lld_t0_f11 ==>|yes| lld_t0_f12\n    lld_t0_f12 --> lld_t0_f13\n    lld_t0_f11 --> lld_t0_f13\n    lld_t0_f13 ==>|no| lld_t0_f14\n    lld_t0_f14 --> lld_t0_f15\n    lld_t0_f13 --> lld_t0_f16\n    lld_t0_f15 --> lld_t0_f16\n    lld_t0_f16 ==>|yes| lld_t0_f17\n    lld_t0_f17 --> lld_t0_f18\n    lld_t0_f16 --> lld_t0_f18\n    lld_t0_f18 -.->|next cycle| lld_t0_f2\n    lld_t0_f9 -.->|next cycle| lld_t0_f2\n    linkStyle 0 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 1 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 2 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 3 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 4 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 5 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 6 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 7 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 8 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 9 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 10 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 11 stroke:#2ecf82,stroke-width:2.5px\n    linkStyle 12 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 13 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 14 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 15 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 16 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 17 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 18 stroke:#e2703a,stroke-width:2.5px\n    linkStyle 19 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 20 stroke:#8b949e,stroke-width:1.5px\n    linkStyle 21 stroke:#a97fe0,stroke-width:2px\n    linkStyle 22 stroke:#a97fe0,stroke-width:2px\n    classDef lldEntry fill:#1f6feb,stroke:#4c8dff,color:#ffffff,stroke-width:2px\n    classDef lldDecision fill:#3a2f12,stroke:#d9a441,color:#f2e3c0,stroke-width:2px\n    classDef lldError fill:#3a1e12,stroke:#e2703a,color:#ffd9c7,stroke-width:2px\n    classDef lldOutput fill:#123324,stroke:#2ecf82,color:#c9f5e0,stroke-width:2px\n    classDef lldTx fill:#12283a,stroke:#4aa3df,color:#cfe8f7,stroke-width:2px\n    classDef lldTimer fill:#2b1f3a,stroke:#a97fe0,color:#e3d5f7,stroke-width:2px\n    class lld_t0_f1 lldEntry\n    class lld_t0_f6 lldDecision\n    class lld_t0_f8 lldOutput\n    class lld_t0_f9 lldDecision\n    class lld_t0_f11 lldDecision\n    class lld_t0_f13 lldDecision\n    class lld_t0_f15 lldError\n    class lld_t0_f16 lldDecision\n    class lld_t0_f17 lldError\n    class lld_t0_f18 lldOutput"
+    },
+    "sequence": {
+      "title": "Sequence Diagram",
+      "mermaid": "sequenceDiagram\n  participant Boot as app_main\n  participant App as app_start\n  participant Net as network_service\n  participant Platform as network_platform\n  participant AP as ESP-IDF SoftAP\n  participant Flash as flash_monitor_task\n  participant PWM as GPIO4 flash LED\n  participant HTTP as camera_http\n  participant Camera as camera_service\n  participant Sensor as ESP32 camera\n\n  Boot->>App: app_start\n  App->>Net: network_service_start with ESP32_Cam_AP\n  Net->>Platform: platform_network_start\n  Platform->>AP: Configure WPA2 SoftAP and start Wi-Fi\n  App->>Flash: flash_port_init#59; create flash_monitor_task\n  App->>Camera: camera_service_init\n  Camera->>Sensor: esp_camera_init and sensor setup\n  App->>HTTP: camera_http_start\n\n  loop Flash worker polls every 20 ms\n    Flash->>Flash: xQueueReceive and flash_service_tick\n    alt Flash command received\n      HTTP->>HTTP: Handle /capture or /flash request\n      HTTP->>Flash: flash_port_command\n      Flash->>PWM: Apply capped duty with LEDC\n      Flash-->>HTTP: Return command acknowledgement\n      opt Capture request\n        HTTP->>Camera: camera_service_acquire\n        Camera->>Sensor: Acquire JPEG frame\n        Sensor-->>Camera: Return frame lease\n        Camera-->>HTTP: Validated JPEG frame\n        HTTP->>Flash: flash_port_command off\n        Flash->>PWM: Set duty to zero\n        Flash-->>HTTP: Return shutoff acknowledgement\n        HTTP-->>HTTP: Send image/jpeg response\n        HTTP->>Camera: camera_service_release\n      end\n    else No command before poll timeout\n      Flash->>Flash: Continue after timeout\n    end\n  end",
+      "participants": [
+        "Boot",
+        "App",
+        "Net",
+        "Platform",
+        "AP",
+        "Flash",
+        "PWM",
+        "HTTP",
+        "Camera",
+        "Sensor"
+      ],
+      "generated_from": [
+        "main/entry.c",
+        "firmware/platforms/esp32/flash_platform.c",
+        "firmware/configs/app_config.h",
+        "firmware/platforms/esp32/camera_http.c",
+        "firmware/platforms/esp32/camera_platform.c",
+        "firmware/platforms/esp32/network_platform.c",
+        "firmware/platforms/esp32/ota_platform.c"
+      ],
+      "grounding": 0.1,
+      "authored_by_model": true,
+      "fallback_mermaid": "sequenceDiagram\n    autonumber\n    participant flash_monitor as Task flash_monitor\n    participant boot as Boot / app_main\n    boot->>flash_monitor: creates\n    loop task cycle\n        flash_monitor->>boot: Loop forever\n        flash_monitor->>boot: xQueueReceive(commands)\n        flash_monitor->>boot: esp_timer_get_time()\n        flash_monitor->>boot: flash_service_tick(&state)\n        flash_monitor->>boot: (state.level_percent != applied)\n        alt (state.level_percent != applied)\n            flash_monitor->>boot: apply_duty(state.level_percent)\n        else no\n            flash_monitor-->>flash_monitor: (received == pdTRUE)\n        end\n        flash_monitor->>boot: ESP_LOGI(TAG)\n        flash_monitor->>boot: (received == pdTRUE)\n        flash_monitor->>boot: (success)\n        alt (success)\n            flash_monitor->>boot: apply_duty(state.level_percent)\n        else no\n            flash_monitor-->>flash_monitor: (success)\n        end\n        flash_monitor->>boot: (success)\n        alt (success)\n            flash_monitor->>boot: apply_duty(0U)\n        else no\n            flash_monitor-->>flash_monitor: apply_duty(0U)\n        end\n        flash_monitor->>boot: ESP_LOGE(TAG)\n        flash_monitor->>boot: (xQueueSend(replies, &success, 0U) != p…\n        alt (xQueueSend(replies, &success, 0U) != p…\n            flash_monitor->>boot: ESP_LOGE(TAG)\n        else no\n            flash_monitor-->>flash_monitor: ESP_LOGI(TAG)\n        end\n        flash_monitor->>boot: ESP_LOGI(TAG)\n    end"
+    },
+    "model_pass_expected": true,
+    "model_pass_revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+    "model_pass_prompt_version": "1"
+  },
+  "change_log": [],
+  "unresolved": [
+    {
+      "kind": "gpio_indirect",
+      "file": "firmware/platforms/esp32/flash_platform.c",
+      "line": 84,
+      "symbol": "gpio_config",
+      "hint": "The snippet identifies BOARD_STATUS_LED_GPIO and BOARD_FLASH_LED_GPIO, but provides no numeric definitions; pin bindings cannot be safely added."
+    },
+    {
+      "kind": "chat_component_hint",
+      "message": "Chat mentions BLE Manager but file-backed evidence is missing; add APP_* config or source usage before topology can include it",
+      "node_type": "ble_manager",
+      "id_hint": "ble_manager",
+      "confidence": 1,
+      "file": "firmware/configs/app_config.h",
+      "strict_evidence": true,
+      "inferred_from": "chat_context"
+    },
+    {
+      "kind": "chat_component_hint",
+      "message": "Chat mentions HTTP Client but file-backed evidence is missing; add APP_* config or source usage before topology can include it",
+      "node_type": "http_client",
+      "id_hint": "http_client",
+      "confidence": 1,
+      "file": "firmware/configs/app_config.h",
+      "strict_evidence": true,
+      "inferred_from": "chat_context"
+    }
+  ],
+  "read_only": false,
+  "graph_version": 3,
+  "generation": {
+    "mode": "hybrid_refine",
+    "model": "local_openai_proxy/gpt-6-luna",
+    "triggered_by": "user_refresh",
+    "analyzed_at_ms": 1797608341975,
+    "input_files": [
+      "CMakeLists.txt",
+      "firmware/app/app.c",
+      "firmware/app/app.h",
+      "firmware/bsp/board.c",
+      "firmware/bsp/board.h",
+      "firmware/configs/app_config.h",
+      "firmware/configs/build_config.h",
+      "firmware/configs/feature_config.h",
+      "firmware/configs/platform_config.h",
+      "firmware/interfaces/camera_port.h",
+      "firmware/interfaces/flash_port.h",
+      "firmware/interfaces/ota_port.h",
+      "firmware/interfaces/platform_if.h",
+      "firmware/interfaces/settings_port.h",
+      "firmware/osal/osal.h",
+      "firmware/platforms/esp32/camera_http.c",
+      "firmware/platforms/esp32/camera_platform.c",
+      "firmware/platforms/esp32/flash_platform.c",
+      "firmware/platforms/esp32/network_platform.c",
+      "firmware/platforms/esp32/osal_freertos.c",
+      "firmware/platforms/esp32/ota_http.h",
+      "firmware/platforms/esp32/ota_platform.c",
+      "firmware/platforms/esp32/settings_storage.c",
+      "firmware/platforms/esp32/web_ui.h",
+      "firmware/services/camera_service.c",
+      "firmware/services/camera_service.h",
+      "firmware/services/flash_service.c",
+      "firmware/services/flash_service.h",
+      "firmware/services/network_service.c",
+      "firmware/services/network_service.h",
+      "firmware/services/settings_service.c",
+      "firmware/services/settings_service.h",
+      "firmware/utils/helpers/helpers.h",
+      "firmware/utils/logger/logger.c",
+      "firmware/utils/logger/logger.h",
+      "main/CMakeLists.txt",
+      "main/entry.c",
+      "main/firmgen_sources.cmake",
+      "main/idf_component.yml",
+      "sdkconfig",
+      "sdkconfig.defaults"
+    ],
+    "token_usage": {
+      "prompt_tokens": 8466,
+      "completion_tokens": 661
+    },
+    "refine": {
+      "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+      "inputs_key": "19c5629d498dc44c3a1a1053be5e5dca",
+      "model": "local_openai_proxy/gpt-6-luna",
+      "patch": {
+        "nodes": [],
+        "edges": [],
+        "layers": {
+          "physical": [],
+          "runtime": [],
+          "network": [],
+          "system": []
+        },
+        "summary": {
+          "headline": "The indirect GPIO gap remains unresolved because the provided snippet does not define the board pin numbers.",
+          "warnings": [
+            "BOARD_STATUS_LED_GPIO and BOARD_FLASH_LED_GPIO are referenced, but their numeric definitions are not shown."
+          ]
+        },
+        "unresolved": [
+          {
+            "kind": "gpio_indirect",
+            "file": "firmware/platforms/esp32/flash_platform.c",
+            "line": 84,
+            "symbol": "gpio_config",
+            "hint": "The snippet identifies BOARD_STATUS_LED_GPIO and BOARD_FLASH_LED_GPIO, but provides no numeric definitions; pin bindings cannot be safely added."
+          }
+        ]
+      }
+    }
+  },
+  "sync_metadata": {
+    "project_file": "",
+    "content_hash": "",
+    "pending_patches": []
+  },
+  "validation_state": {
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "validated_at_ms": 1797608379090
+  }
+}

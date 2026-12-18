@@ -1,0 +1,475 @@
+{
+  "schema_version": "3.0.0",
+  "view": "wiring",
+  "revision": "dd747fdb2f4c7ed1967c8a04afc9b9a7",
+  "graph_version": 3,
+  "generated_at_ms": 1797608379100,
+  "graph": {
+    "schema_version": 1,
+    "id": "pir_cam_control",
+    "name": "cam_control topology",
+    "description": "10 nodes, 15 connections — valid",
+    "board_id": "ESP32_CAM",
+    "nodes": [
+      {
+        "id": "boot",
+        "node_type": "system_init",
+        "label": "Boot / app_main",
+        "description": "Bootstraps firmware startup and initializes core subsystems.",
+        "ports": [
+          {
+            "id": "boot_boot_out_0",
+            "name": "boot_out",
+            "direction": "output",
+            "datatype": "execution",
+            "required": true,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "target": "esp32"
+        },
+        "execution": {},
+        "visual": {
+          "x": 0.0,
+          "y": 291.0,
+          "layer": 0
+        }
+      },
+      {
+        "id": "flash_monitor",
+        "node_type": "rtos_task",
+        "label": "Task flash_monitor",
+        "description": "Executes RTOS loop logic for flash_monitor.",
+        "ports": [
+          {
+            "id": "flash_monitor_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "flash_monitor_trigger_in_1",
+            "name": "trigger_in",
+            "direction": "input",
+            "datatype": "event",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "flash_monitor_exec_out_2",
+            "name": "exec_out",
+            "direction": "output",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "flash_monitor_data_out_3",
+            "name": "data_out",
+            "direction": "output",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "task_name": "flash_monitor",
+          "priority": 5,
+          "stack_size": 4096,
+          "period_ms": 0.0
+        },
+        "execution": {
+          "priority": 5,
+          "stack_size": 4096,
+          "period_ms": 0.0
+        },
+        "visual": {
+          "x": 140.0,
+          "y": 0.0,
+          "layer": 1
+        }
+      },
+      {
+        "id": "wifi",
+        "node_type": "wifi_manager",
+        "label": "WiFi",
+        "description": "Manages Wi-Fi connectivity for SSID `ESP32_Cam_AP`.",
+        "ports": [
+          {
+            "id": "wifi_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": true,
+            "multiplicity": "one"
+          },
+          {
+            "id": "wifi_network_out_1",
+            "name": "network_out",
+            "direction": "output",
+            "datatype": "network",
+            "required": true,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "mode": "station",
+          "ssid": "ESP32_Cam_AP",
+          "password": "12345678"
+        },
+        "execution": {},
+        "visual": {
+          "x": 140.0,
+          "y": 582.0,
+          "layer": 1
+        }
+      },
+      {
+        "id": "timer_node",
+        "node_type": "timer_node",
+        "label": "Timer",
+        "description": "Schedules periodic callbacks for time-based workflow.",
+        "ports": [
+          {
+            "id": "timer_node_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "timer_node_event_out_1",
+            "name": "event_out",
+            "direction": "output",
+            "datatype": "event",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "timer_name": "periodic_timer",
+          "period_ms": 1000.0,
+          "auto_reload": true
+        },
+        "execution": {
+          "period_ms": 1000.0
+        },
+        "visual": {
+          "x": 420.0,
+          "y": 481.0,
+          "layer": 3
+        }
+      },
+      {
+        "id": "mqtt",
+        "node_type": "mqtt_client",
+        "label": "MQTT",
+        "description": "Handles MQTT broker communication and message routing.",
+        "ports": [
+          {
+            "id": "mqtt_network_in_0",
+            "name": "network_in",
+            "direction": "input",
+            "datatype": "network",
+            "required": true,
+            "multiplicity": "one"
+          },
+          {
+            "id": "mqtt_data_in_1",
+            "name": "data_in",
+            "direction": "input",
+            "datatype": "payload",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "mqtt_publish_out_2",
+            "name": "publish_out",
+            "direction": "output",
+            "datatype": "mqtt_message",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "broker_url": "/stream",
+          "qos": 0
+        },
+        "execution": {},
+        "visual": {
+          "x": 140.0,
+          "y": 204.0,
+          "layer": 1
+        }
+      },
+      {
+        "id": "camera_capture",
+        "node_type": "camera_capture",
+        "label": "Camera Capture",
+        "description": "Captures image frames from the configured camera interface.",
+        "ports": [
+          {
+            "id": "camera_capture_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "camera_capture_data_out_1",
+            "name": "data_out",
+            "direction": "output",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "interface": "dvp",
+          "frame_width": 640,
+          "frame_height": 480,
+          "fps": 15
+        },
+        "execution": {},
+        "visual": {
+          "x": 280.0,
+          "y": 196.0,
+          "layer": 2
+        }
+      },
+      {
+        "id": "pwm_output",
+        "node_type": "pwm_output",
+        "label": "PWM Output",
+        "description": "Generates PWM output for actuator control.",
+        "ports": [
+          {
+            "id": "pwm_output_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "pwm_output_data_in_1",
+            "name": "data_in",
+            "direction": "input",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "pwm_output_data_out_2",
+            "name": "data_out",
+            "direction": "output",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "frequency_hz": 5000,
+          "resolution_bits": 13
+        },
+        "execution": {},
+        "visual": {
+          "x": 420.0,
+          "y": 101.0,
+          "layer": 3
+        }
+      },
+      {
+        "id": "storage_manager",
+        "node_type": "storage_manager",
+        "label": "Storage Manager",
+        "description": "Persists runtime state and configuration data.",
+        "ports": [
+          {
+            "id": "storage_manager_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "storage_manager_data_in_1",
+            "name": "data_in",
+            "direction": "input",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "storage_manager_data_out_2",
+            "name": "data_out",
+            "direction": "output",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "backend": "nvs",
+          "namespace": "app"
+        },
+        "execution": {},
+        "visual": {
+          "x": 420.0,
+          "y": 291.0,
+          "layer": 3
+        }
+      },
+      {
+        "id": "event_handler",
+        "node_type": "event_handler",
+        "label": "Event Handler",
+        "description": "Queues and dispatches asynchronous firmware events.",
+        "ports": [
+          {
+            "id": "event_handler_event_in_0",
+            "name": "event_in",
+            "direction": "input",
+            "datatype": "event",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "event_handler_event_out_1",
+            "name": "event_out",
+            "direction": "output",
+            "datatype": "event",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "event_handler_exec_out_2",
+            "name": "exec_out",
+            "direction": "output",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "event_id": -1
+        },
+        "execution": {},
+        "visual": {
+          "x": 280.0,
+          "y": 384.0,
+          "layer": 2
+        }
+      },
+      {
+        "id": "ota_update",
+        "node_type": "ota_update",
+        "label": "OTA Update",
+        "description": "Performs over-the-air firmware update operations.",
+        "ports": [
+          {
+            "id": "ota_update_exec_in_0",
+            "name": "exec_in",
+            "direction": "input",
+            "datatype": "execution",
+            "required": false,
+            "multiplicity": "one"
+          },
+          {
+            "id": "ota_update_data_in_1",
+            "name": "data_in",
+            "direction": "input",
+            "datatype": "signal",
+            "required": false,
+            "multiplicity": "one"
+          }
+        ],
+        "properties": {
+          "partition_label": "ota_1"
+        },
+        "execution": {},
+        "visual": {
+          "x": 140.0,
+          "y": 394.0,
+          "layer": 1
+        }
+      }
+    ],
+    "connections": [
+      [
+        "boot_boot_out_0",
+        "flash_monitor_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "wifi_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "timer_node_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "mqtt_network_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "camera_capture_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "pwm_output_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "storage_manager_exec_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "event_handler_event_in_0"
+      ],
+      [
+        "boot_boot_out_0",
+        "ota_update_exec_in_0"
+      ],
+      [
+        "wifi_network_out_1",
+        "camera_capture_exec_in_0"
+      ],
+      [
+        "wifi_network_out_1",
+        "event_handler_event_in_0"
+      ],
+      [
+        "flash_monitor_data_out_3",
+        "pwm_output_exec_in_0"
+      ],
+      [
+        "camera_capture_data_out_1",
+        "pwm_output_exec_in_0"
+      ],
+      [
+        "camera_capture_data_out_1",
+        "storage_manager_data_in_1"
+      ],
+      [
+        "camera_capture_data_out_1",
+        "timer_node_exec_in_0"
+      ]
+    ],
+    "layout": {
+      "orientation": "",
+      "node_width": 0.0,
+      "layer_gap": 0.0,
+      "node_gap": 0.0
+    }
+  },
+  "title": "Wiring Topology",
+  "authored_by_model": false
+}
