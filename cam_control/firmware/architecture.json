@@ -1,0 +1,37 @@
+{
+  "schema": "firmgen.architecture/1",
+  "images": [{"name": "cam_control", "linker_script": "ESP-IDF generated esp32 linker scripts", "purpose": "Single firmware image; 4 MB flash with NVS, otadata and two 0x1E0000 OTA slots"}],
+  "tasks": [
+    {"entry": "app_start", "priority": 1, "stack_bytes": 4096, "period_ms": 0, "purpose": "One-shot startup: storage, SoftAP, camera and servers"},
+    {"entry": "httpd control (SDK)", "priority": 5, "stack_bytes": 8192, "period_ms": 0, "purpose": "Port 80 control, capture, settings, UI and streamed OTA uploads"},
+    {"entry": "httpd stream (SDK)", "priority": 5, "stack_bytes": 6144, "period_ms": 0, "purpose": "Port 81 MJPEG with configurable cap, initially 30 fps"},
+    {"entry": "flash_monitor_task", "priority": 4, "stack_bytes": 3072, "period_ms": 20, "purpose": "Sole flash PWM writer; enforces deadline independently of HTTP"}
+  ],
+  "resources": [
+    {"name": "camera sensor and two PSRAM JPEG buffers", "kind": "peripheral", "owner": "camera_service under camera mutex", "users": ["httpd control (SDK)", "httpd stream (SDK)"]},
+    {"name": "camera mutex", "kind": "mutex", "owner": "camera_service", "users": ["httpd control (SDK)", "httpd stream (SDK)"]},
+    {"name": "flash GPIO4 LEDC", "kind": "peripheral", "owner": "flash_monitor_task", "users": ["httpd control (SDK)", "camera_service"]},
+    {"name": "flash command queue", "kind": "queue", "owner": "flash_monitor_task", "users": ["httpd control (SDK)", "camera_service"]},
+    {"name": "NVS and inactive OTA slot", "kind": "flash", "owner": "httpd control (SDK)", "users": ["app_start"]},
+    {"name": "SoftAP", "kind": "peripheral", "owner": "network platform adapter", "users": ["app_start", "httpd control (SDK)"]}
+  ],
+  "modules": [
+    {"name": "app", "header": "firmware/app/app.h", "purpose": "Startup orchestration", "depends_on": ["network_service", "camera_service", "http_service", "settings_service", "flash_service"]},
+    {"name": "network_service", "header": "firmware/services/network_service.h", "purpose": "Validated SoftAP configuration", "depends_on": ["platform interfaces"]},
+    {"name": "camera_service", "header": "firmware/services/camera_service.h", "purpose": "Serialized frame leases and sensor settings", "depends_on": ["platform interfaces", "flash_service"]},
+    {"name": "settings_service", "header": "firmware/services/settings_service.h", "purpose": "Validate complete updates before application and persist independent settings", "depends_on": ["platform interfaces"]},
+    {"name": "http_service", "header": "firmware/services/http_service.h", "purpose": "Offline UI and two HTTP servers", "depends_on": ["platform interfaces", "camera_service", "settings_service", "flash_service", "ota_service"]},
+    {"name": "flash_service", "header": "firmware/services/flash_service.h", "purpose": "Duty limits and unsigned elapsed-time auto-off policy", "depends_on": ["platform interfaces"]},
+    {"name": "ota_service", "header": "firmware/services/ota_service.h", "purpose": "Bounded inactive-slot upload and validated activation", "depends_on": ["platform interfaces"]},
+    {"name": "platform interfaces", "header": "firmware/interfaces/platform_if.h", "purpose": "Vendor-neutral contracts implemented under platforms/esp32", "depends_on": []}
+  ],
+  "decisions": [
+    {"what": "Use ESP-IDF 5.x, esp32-camera and esp_http_server", "why": "Approved framework and public SDK APIs"},
+    {"what": "UART0 TX GPIO1 RX GPIO3", "why": "User clarified HW-002; ESP32 has no UART3"},
+    {"what": "Start SoftAP before camera", "why": "Avoid delaying the five-second AP startup target"},
+    {"what": "No full-frame copy; frame leases serialize sensor changes", "why": "Preserve PSRAM and prevent capture/settings races"},
+    {"what": "SDK-owned allocations allowed for camera, HTTP, Wi-Fi and RTOS", "why": "Required SDK lifecycle allocations; check failures and bound clients, buffers and task counts"},
+    {"what": "OTA never writes running slot; validate before boot selection", "why": "Preserve prior bootable image on incomplete or invalid upload"}
+  ],
+  "revisions": [{"category":"cat-7","reason":"Implement SDK-owned raw POST /ota in platforms/esp32/ota_platform.c, serialized by existing control task with 1024-byte chunks and 120-second total receive budget plus bounded socket wait. Two 1920K OTA slots preserve running image while receiving and validating inactive image; reconcile fallback boot selection before writes. Select only after esp_ota_end validation and schedule reset after 500ms. Startup logs running slot, version and ELF digest. No trial-health confirmation or automatic health rollback is claimed: approved failure guarantees concern upload writing and validation, handled before activation. OTA SDK lifecycle allocations are bounded to one active session and disposed on end/abort. Portable OTA state layer is unnecessary because all decisions depend directly on SDK partition metadata."},{"category":"cat-6","reason":"Enable existing flash policy and sole PWM worker: GPIO4 low-speed LEDC timer1/channel1 at 5 kHz, 50 percent cap, five-second window and 20 ms monitoring. GPIO33 is deasserted then asserted active-low at startup. POST /flash accepts on and level integer fields; capture flash uses the same acknowledged queue and turns off immediately after acquisition or failure. Command acknowledgement timeout latches out subsequent commands while worker auto-off remains independent. HTTP adapter submits capture flash commands directly through flash_port; camera leases and settings synchronization remain unchanged."},{"category":"cat-5","reason":"Embedded mobile UI and measured status are served by existing control task; one SDK timer-task callback schedules restart 500 ms after acceptance. Flash and OTA routes explicitly return 503 until categories 6 and 7 implement their hardware operations."},{"category":"cat-4","reason":"Implement strict portable settings parsing and independent camera/Wi-Fi NVS records; camera platform serializes updates with frame leases. Control GET /settings reports applied state; POST /control applies updates; POST /settings/save commits camera state. Saved valid settings override boot defaults. Stream and unqualified capture use configured frame size."}]
+}
