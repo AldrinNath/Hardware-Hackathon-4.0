@@ -288,7 +288,10 @@ bool initCamera() {
   sensor_t *s = esp_camera_sensor_get();
   Serial.printf("Camera sensor PID: 0x%04x\n", s->id.PID);
   s->set_framesize(s, FRAMESIZE_VGA);   // start at 640x480
-  s->set_vflip(s, 1);                   // OV3660 image is upside down otherwise
+  // Orientation: the image was upside down AND mirrored (= rotated 180 deg) with vflip=1,
+  // so flip both axes relative to that. If it is still wrong, try the other combinations.
+  s->set_vflip(s, 0);
+  s->set_hmirror(s, 1);
   s->set_brightness(s, 1);
   s->set_saturation(s, -2);
   return true;
