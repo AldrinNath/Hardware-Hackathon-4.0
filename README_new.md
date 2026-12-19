@@ -42,6 +42,11 @@ Our end-effector covers all three cases with one mechanism:
    - **out of the way**, so the 2-finger grip can take **large objects** without the third finger interfering
    - into a **horizontal "pointer" position**, where the gripper acts as a single rigid probe to **press buttons, trigger alarms, start processes or type on a keyboard**
 
+<p align="center">
+  <img src="Project%20photos/Labelled1.jpeg" width="49%" alt="Labelled prototype, side view"/>
+  <img src="Project%20photos/Labelled2.jpeg" width="49%" alt="Labelled prototype, top view"/>
+</p>
+
 | Mode | Pinion 1 (fingers 1 & 2) | Pinion 2 (finger 3) | Flip servo | Use case |
 |---|---|---|---|---|
 | **2-finger parallel** | active | retracted | finger 3 stowed | boxes, bars, flat parts |
@@ -227,10 +232,30 @@ FirmGen's generated firmware plan and iteration history:
 
 ---
 
+## 9. Images
+<p align="center">
+  <img src="Project%20photos/CAD1.jpeg" width="45%" alt="CAD render 1"/>
+  <img src="Project%20photos/CAD2.jpeg" width="45%" alt="CAD render 2"/>
+</p>
+<p align="center"><img src="Project%20photos/Kicad_image.png" width="60%" alt="PCB layout"/></p>
+
+## 10. Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`CAD Design/`](CAD%20Design/) | STEP files of the gripper |
+| [`PCB Design/`](PCB%20Design/) | KiCad schematic and layout, Gerbers |
+| [`Firmware test/`](Firmware%20test/) | Arduino sketches: camera firmware and shape detection (`Camera firmware/`), limit switches, Glyph-C3 and ESP32-CAM self-tests, the C3 → CAM UART bridge used for flashing |
+| [`Firmgen/`](Firmgen/) | ESP-IDF versions of the camera firmware and a Wi-Fi AP test |
+| [`Simulations/`](Simulations/) | Simscape model of the servo torque control |
+| [`Documents/`](Documents/) | Datasheets and schematics for the ESP32-CAM and Glyph-C3 |
+| [`Project photos/`](Project%20photos/) | Renders, prototype and build photos |
+
+
 ## Team
 
-_Names and roles._
-
-## License
-
-_e.g. MIT / CC-BY-SA 4.0_
+| Name | Role |
+|---|---|
+| K Nandan | CAD / Simulation|
+| ALdrin Nath | CAD / Electronics |
+| Nirmal U S | Electronics / Firmware |
