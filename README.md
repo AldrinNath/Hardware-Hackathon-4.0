@@ -18,6 +18,17 @@ The challenge is to build a **modular or adaptive end-effector** that can handle
 - **confirm** that an object was released
 - work in different factory settings: **material handling, machine tending, sorting, assembly and packaging**
 
+### Why switch modes? The right grip for each shape
+
+<p align="center">
+  <img src="Project%20photos/grip_modes_explained.svg" width="90%" alt="Why the gripper switches modes: 3 fingers suit cylinders, 2 parallel jaws suit boxes"/>
+</p>
+
+- **Cylinders → 3 fingers.** Three fingers 120° apart push toward the cylinder's axis, so the part centres itself and can't roll out in any direction. Two flat jaws touch a cylinder along only two lines and hold it by friction alone, so a sideways bump can roll it out.
+- **Large boxes → 2 parallel jaws.** Flat jaws press against the whole side of the box. That gives a large friction area, no tipping, and a wide opening for big parts. Three fingertips touch a box at only a few small points, with uneven forces, so it can twist or shift.
+
+Industry follows the same rule. Dedicated **3-finger centric grippers** are sold specifically for round parts (for example from OnRobot, Schunk and Röhm). Long-stroke **2-jaw parallel grippers** are sold for large, blocky parts (for example from Schunk, Röhm, Destaco and Zimmer). A factory usually needs one of each; our gripper gives both modes in one unit.
+
 ### Our approach
 
 In a workshop or factory, most parts fall into two shape families:
