@@ -118,13 +118,13 @@ Finger colours: **red** = finger 1 (long rack), **purple** = finger 2 (short rac
 | # | Part | Qty | Material / Source | Notes |
 |---|---|---|---|---|
 | 1 | Main frame / side plates (rack side plates, servo plates, top plates) | — | Acrylic sheet, laser cut | Plates glued together |
-| 2 | Pinion gears (servo-mounted) | 2 | PLA, 3D printed | Mounted on the MG995 horns; _module, tooth count_ |
-| 3 | Racks: 2 × parallel, 1 × perpendicular | 3 | Acrylic sheet, laser cut | Each glued to its slider; _length, module_ |
+| 2 | Pinion gears (servo-mounted) | 2 | PLA, 3D printed | Mounted on the MG995 horns|
+| 3 | Racks: 2 × parallel, 1 × perpendicular | 3 | Acrylic sheet, laser cut | Each glued to its slider |
 | 4 | Fingers (×2 parallel + ×1 third finger) | 3 | Acrylic sheet, laser cut | Curved gripping tips left out (see note in Section 3) |
 | 5 | Guide rails and sliders | — | Acrylic sheet, laser cut | Glued into the frame |
 | 5a | Servo brackets | 3 | Acrylic sheet, laser cut | Servos fixed with M4 bolts and nuts |
-| 6 | McMaster-Carr 2664N577 | — | Purchased | _describe part_ |
-| 7 | McMaster-Carr 2006N173 | — | Purchased | _describe part_ |
+| 6 | McMaster-Carr 2664N577 | — | Purchased | - |
+| 7 | McMaster-Carr 2006N173 | — | Purchased | - |
 | 8 | M4 bolt, 10 mm | 12 | Purchased | ₹120 |
 | 9 | M4 hex nut, SS304 | 12 | Purchased | ₹72 |
 
@@ -153,12 +153,12 @@ Finger colours: **red** = finger 1 (long rack), **purple** = finger 2 (short rac
 
 | Signal | ESP32-C3 pin | Device |
 |---|---|---|
-| PWM: parallel-finger servo | _fill in_ | MG995 #1 signal |
-| PWM: third-finger rack servo | _fill in_ | MG995 #2 signal |
-| PWM: flip servo | _fill in_ | MG995 #3 signal |
-| Grip-force sense (TL072 output) | _fill in (ADC pin)_ | Current-sense amplifier |
-| Limit switches ×4 | _fill in_ | End-stops / contact detection |
-| UART / Wi-Fi link | _fill in_ | ESP32-CAM |
+| PWM: parallel-finger servo | 6 | MG995 #1 signal |
+| PWM: third-finger rack servo | 8 | MG995 #2 signal |
+| PWM: flip servo | 9 | MG995 #3 signal |
+| Grip-force sense (TL072 output) | 3 | Current-sense amplifier |
+| Limit switches ×4 | 4, 5, 0, 20| End-stops / contact detection |
+| UART / Wi-Fi link |- | ESP32-CAM |
 | Servo power | — | Battery pack → servos (**not** through the AMS1117 or the board's 5 V pin) |
 | GND | GND | **Common ground** for battery, servos, ESP32-C3, ESP32-CAM |
 
