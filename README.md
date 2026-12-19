@@ -233,4 +233,77 @@ _Names and roles._
 
 ## License
 
+<<<<<<< HEAD
 _e.g. MIT / CC-BY-SA 4.0_
+=======
+### Team
+
+<table>
+  <tr>
+    <td align="center" colspan="2"><img src="Project%20photos/Team.jpeg" width="70%" alt="Team 69 (BTP)"/><br/><sub><b>Team 69 (BTP): Nirmal U S, K Nandan, Aldrin Nath</b></sub></td>
+  </tr>
+</table>
+
+### Prototype
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/Labelled1.jpeg" width="100%" alt="Side view (labelled)"/><br/><sub><b>Side view (labelled)</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/Labelled2.jpeg" width="100%" alt="Top view (labelled)"/><br/><sub><b>Top view (labelled)</b></sub></td>
+  </tr>
+</table>
+
+### CAD design
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/CAD1.jpeg" width="100%" alt="CAD assembly: view 1"/><br/><sub><b>CAD assembly: view 1</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/CAD2.jpeg" width="100%" alt="CAD assembly: view 2"/><br/><sub><b>CAD assembly: view 2</b></sub></td>
+  </tr>
+</table>
+
+### Fabrication
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/3D_printing.jpeg" width="100%" alt="3D printing the gears and joints"/><br/><sub><b>3D printing the gears and joints</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/Battery.jpeg" width="100%" alt="2S Li-ion pack with charger board"/><br/><sub><b>2S Li-ion pack with charger board</b></sub></td>
+  </tr>
+</table>
+
+### Electronics
+
+<table>
+  <tr>
+    <td align="center" colspan="2"><img src="Project%20photos/Kicad_image.png" width="85%" alt="Custom PCB: KiCad layout (left) and 3D view (right)"/><br/><sub><b>Custom PCB: KiCad layout (left) and 3D view (right)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="Documents/PCBCUPID_GLYPHC3_DEVKIT_Pinout_PNG.avif" width="70%" alt="PCBCupid Glyph-C3 (ESP32-C3) pinout"/><br/><sub><b>PCBCupid Glyph-C3 (ESP32-C3) pinout</b></sub></td>
+  </tr>
+</table>
+
+### Firmware
+
+<table>
+  <tr>
+    <td align="center" colspan="2"><img src="Firmgen/Firmgen-Camera_firmware/Screenshot%202026-12-19%20113145.png" width="50%" alt="ESP32-CAM firmware requirements tracked in FirmGen"/><br/><sub><b>ESP32-CAM firmware requirements tracked in FirmGen</b></sub></td>
+  </tr>
+</table>
+
+### Simulation
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig1_torque_control.png" width="100%" alt="Fig 1: Closed-loop torque control"/><br/><sub><b>Fig 1: Closed-loop torque control</b></sub></td>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig2_ground_nodes_cycle.png" width="100%" alt="Fig 2: Ground-node voltages over a grip cycle"/><br/><sub><b>Fig 2: Ground-node voltages over a grip cycle</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig3_ground_edges_detail.png" width="100%" alt="Fig 3: Switching-edge detail"/><br/><sub><b>Fig 3: Switching-edge detail</b></sub></td>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig4_bipolar_negative_ground.png" width="100%" alt="Fig 4: Bipolar PWM and negative ground excursions"/><br/><sub><b>Fig 4: Bipolar PWM and negative ground excursions</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig5_sense_chain.png" width="100%" alt="Fig 5: Current-sense chain"/><br/><sub><b>Fig 5: Current-sense chain</b></sub></td>
+    <td align="center" width="50%"><img src="Simulations/MG995_Gripper_Sim/figs/fig6_static_torque.png" width="100%" alt="Fig 6: MG995 torque vs current and speed"/><br/><sub><b>Fig 6: MG995 torque vs current and speed</b></sub></td>
+  </tr>
+</table>
+>>>>>>> 5bdca4614c7570a5f4e6f1d9ce5198414257b219
