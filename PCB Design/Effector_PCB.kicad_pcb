@@ -5064,14 +5064,6 @@
 		(path "/a5308780-ec2e-4f5d-8646-9e048f15312a")
 		(sheetname "/")
 		(sheetfile "Effector_PCB.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
-					"16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" "27" "28"
-				)
-			)
-		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5793,6 +5785,17 @@
 			)
 			(rotate
 				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/GD001-Glyph-C3_lite.stpZ"
+			(offset
+				(xyz 0 0 0.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -0 -0 -0)
 			)
 		)
 	)
@@ -8814,6 +8817,30 @@
 		(uuid "e49f80b6-d475-4270-9c08-d0a5f4a98313")
 	)
 	(segment
+		(start 110.685 101.2)
+		(end 110.735 101.15)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(J1-Pin_2)")
+		(uuid "3d35b5dc-0627-4c9d-b6d0-c2e755bc49a5")
+	)
+	(segment
+		(start 106 85)
+		(end 106 101.2)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(J1-Pin_2)")
+		(uuid "41c4913e-a5db-4af1-b9eb-595107eb5a52")
+	)
+	(segment
+		(start 106 101.2)
+		(end 110.685 101.2)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "Net-(J1-Pin_2)")
+		(uuid "8c8fcf88-f426-4954-a8f9-6a488bbbf4d9")
+	)
+	(segment
 		(start 170.08 101)
 		(end 167.08 104)
 		(width 0.3)
@@ -9780,30 +9807,6 @@
 		(layer "F.Cu")
 		(net "/LM_SW1")
 		(uuid "caa76e89-cb4f-4053-a4b3-0907bfac4525")
-	)
-	(segment
-		(start 110.685 101.2)
-		(end 110.735 101.15)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(J1-Pin_2)")
-		(uuid "3d35b5dc-0627-4c9d-b6d0-c2e755bc49a5")
-	)
-	(segment
-		(start 106 85)
-		(end 106 101.2)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(J1-Pin_2)")
-		(uuid "41c4913e-a5db-4af1-b9eb-595107eb5a52")
-	)
-	(segment
-		(start 106 101.2)
-		(end 110.685 101.2)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "Net-(J1-Pin_2)")
-		(uuid "8c8fcf88-f426-4954-a8f9-6a488bbbf4d9")
 	)
 	(zone
 		(net "GND")
