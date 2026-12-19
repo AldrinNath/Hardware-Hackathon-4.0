@@ -6476,28 +6476,28 @@
 			)
 		)
 		(pin "8"
-			(uuid "34d49955-b3ff-4d68-b7f3-18d98ea36cdd")
+			(uuid "34d49955-b3ff-4d68-b7f3-18d98ea36cde")
 		)
 		(pin "1"
-			(uuid "8a4fc10a-bb43-48e2-a4b2-636e7f47b915")
+			(uuid "8a4fc10a-bb43-48e2-a4b2-636e7f47b916")
 		)
 		(pin "6"
-			(uuid "8e5b60c4-530a-4351-9160-ee059b26ddbf")
+			(uuid "8e5b60c4-530a-4351-9160-ee059b26ddc0")
 		)
 		(pin "4"
-			(uuid "5994ffd3-6610-406d-a3a9-7ca041b5ce25")
+			(uuid "5994ffd3-6610-406d-a3a9-7ca041b5ce26")
 		)
 		(pin "2"
-			(uuid "28411274-fcc0-426c-937e-d2bbf445ac65")
+			(uuid "28411274-fcc0-426c-937e-d2bbf445ac66")
 		)
 		(pin "7"
-			(uuid "4b5c378d-5dce-4a48-b41f-f5504f17e48c")
+			(uuid "4b5c378d-5dce-4a48-b41f-f5504f17e48d")
 		)
 		(pin "5"
-			(uuid "06853319-122f-4b13-bcc2-4b8f3256e658")
+			(uuid "06853319-122f-4b13-bcc2-4b8f3256e659")
 		)
 		(pin "3"
-			(uuid "20a99010-3323-486d-9932-355617b87b6c")
+			(uuid "20a99010-3323-486d-9932-355617b87b6d")
 		)
 		(instances
 			(project "Effector_PCB"
@@ -8579,8 +8579,87 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 83.82 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "db1666b5-6688-4c5e-9ace-5431066312d8")
+		(property "Reference" "#PWR05"
+			(at 83.82 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 83.82 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b652bc9f-790f-4638-9530-994763ab6cd5")
+		)
+		(instances
+			(project "Effector_PCB"
+				(path "/02a1970d-c224-4a6b-82a2-b19c5b7be64d"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Amplifier_Operational:TL072")
 		(at 232.41 137.16 0)
+		(mirror x)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8590,7 +8669,7 @@
 		(dnp no)
 		(uuid "e1a4d70a-2294-4c01-b20a-a3e650cc93ee")
 		(property "Reference" "U3"
-			(at 233.68 129.794 0)
+			(at 233.68 144.526 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8600,7 +8679,7 @@
 			)
 		)
 		(property "Value" "TL072"
-			(at 233.68 132.334 0)
+			(at 233.68 141.986 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8643,28 +8722,28 @@
 			)
 		)
 		(pin "8"
-			(uuid "34d49955-b3ff-4d68-b7f3-18d98ea36cdd")
+			(uuid "34d49955-b3ff-4d68-b7f3-18d98ea36cdf")
 		)
 		(pin "1"
-			(uuid "8a4fc10a-bb43-48e2-a4b2-636e7f47b915")
+			(uuid "8a4fc10a-bb43-48e2-a4b2-636e7f47b917")
 		)
 		(pin "6"
-			(uuid "8e5b60c4-530a-4351-9160-ee059b26ddbf")
+			(uuid "8e5b60c4-530a-4351-9160-ee059b26ddc1")
 		)
 		(pin "4"
-			(uuid "5994ffd3-6610-406d-a3a9-7ca041b5ce25")
+			(uuid "5994ffd3-6610-406d-a3a9-7ca041b5ce27")
 		)
 		(pin "2"
-			(uuid "28411274-fcc0-426c-937e-d2bbf445ac65")
+			(uuid "28411274-fcc0-426c-937e-d2bbf445ac67")
 		)
 		(pin "7"
-			(uuid "4b5c378d-5dce-4a48-b41f-f5504f17e48c")
+			(uuid "4b5c378d-5dce-4a48-b41f-f5504f17e48e")
 		)
 		(pin "5"
-			(uuid "06853319-122f-4b13-bcc2-4b8f3256e658")
+			(uuid "06853319-122f-4b13-bcc2-4b8f3256e65a")
 		)
 		(pin "3"
-			(uuid "20a99010-3323-486d-9932-355617b87b6c")
+			(uuid "20a99010-3323-486d-9932-355617b87b6e")
 		)
 		(instances
 			(project "Effector_PCB"
