@@ -107,7 +107,7 @@ A short video of the prototype in action.
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="Project%20photos/Team.jpeg" width="70%" alt="Team 69 (BTP)"/><br/><sub><b>Team 69 (BTP): K Nandan, Aldrin Nath, Nirmal U S</b></sub></td>
+    <td align="center" colspan="2"><img src="Project%20photos/Team.jpeg" width="70%" alt="Team 69 (BTP)"/><br/><sub><b>Team 69 (BTP): Nirmal U S, K Nandan, Aldrin Nath</b></sub></td>
   </tr>
 </table>
 
