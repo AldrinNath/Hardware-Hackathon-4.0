@@ -91,21 +91,10 @@ A custom 2-layer PCB built around the **PCBCupid Glyph-C3** (ESP32-C3), powered 
    python shape_classifier.py
    ```
 
-## Status
-
-- [x] Mechanism designed, laser-cut and 3D-printed
-- [x] Custom PCB fabricated and battery pack built
-- [x] Camera streaming and shape detection (rectangular / circular)
-- [x] Limit-switch input
-- [x] Torque-control simulation
-- [ ] Current-controlled jaw firmware on the Glyph-C3
-- [ ] Full integration: shape → grip mode → force-controlled pick and verified release
-
 ## Team
 
 | Name | Role |
 |---|---|
-| _Name_ | _Role_ |
-| _Name_ | _Role_ |
-| _Name_ | _Role_ |
-| _Name_ | _Role_ |
+| K Nandan | CAD / Simulation|
+| ALdrin Nath | CAD / Electronics |
+| Nirmal U S | Electronics / Firmware |
