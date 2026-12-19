@@ -1,0 +1,58 @@
+component servo_out_motor
+% MG995 Motor + Gearbox (output-referred)
+% Brushed DC motor and gear train lumped at the servo output shaft.
+%   v  = Ra*i + La*di/dt + Ke*w
+%   Tq = k*Ke*i - Tc*tanh(w/w_eps) - bv*w
+% k = eta while the motor drives the load (and at standstill),
+% k = 1/eta while the load back-drives the motor, so the gear train
+% always dissipates power. Tq is the torque delivered to the shaft.
+
+nodes
+    p = foundation.electrical.electrical;      % +:left
+    n = foundation.electrical.electrical;      % -:left
+    R = foundation.mechanical.rotational.rotational; % R:right
+    C = foundation.mechanical.rotational.rotational; % C:right
+end
+
+outputs
+    Tq = { 0, 'N*m' }; % T:right
+end
+
+parameters
+    Ra    = { 2.27,   'Ohm' };        % Armature resistance
+    La    = { 0.6e-3, 'H' };          % Armature inductance
+    Ke    = { 0.854,  'V/(rad/s)' };  % Back-EMF constant at output shaft
+    eta   = { 0.46,   '1' };          % Gear-train efficiency
+    Tc    = { 0.067,  'N*m' };        % Coulomb friction at output
+    bv    = { 1e-3,   'N*m*s/rad' };  % Viscous friction at output
+    w_eps = { 0.05,   'rad/s' };      % Friction smoothing speed
+    P0    = { 0.005,  'W' };          % Efficiency switch smoothing power
+end
+
+variables
+    i = { 0, 'A' };         % Armature current
+    v = { 0, 'V' };         % Terminal voltage
+    t = { 0, 'N*m' };       % Torque through component
+    w = { 0, 'rad/s' };     % Output shaft speed
+end
+
+branches
+    i : p.i -> n.i;
+    t : R.t -> C.t;
+end
+
+intermediates
+    pm   = Ke*i*w;
+    k    = eta + (1/eta - eta)*0.5*(1 - tanh((pm + 3*P0)/P0));
+    Tdel = k*Ke*i - Tc*tanh(w/w_eps) - bv*w;
+end
+
+equations
+    v == p.v - n.v;
+    w == R.w - C.w;
+    v == Ra*i + La*i.der + Ke*w;
+    t == -Tdel;
+    Tq == Tdel;
+end
+
+end
