@@ -1,0 +1,48 @@
+== det_c1u (Tcmd 0.8 N.m, Csv 1 uF, mode 1)
+  motor current mean 2.073 A, grip torque 0.802 N.m
+  SERVO_SENSE-GND: min -0.193  max 0.588  mean 0.328 V
+  SVN-GND:         min -0.549  max 0.983 V
+  GND-BAT_GND:     min 0.029  max 0.442  mean 0.348 V
+  SVN-BAT_GND:     min -0.221  max 1.124 V
+  driver input H1: high-level min 2.317 V, low-level min -0.487 V
+  driver input L1: high-level min 2.988 V, low-level min -0.983 V
+  U3A pin3 max 0.793 V; TL072 out 1.500..1.500 V; ADC_A 1.058..1.471; ADC_B 0.020..2.365
+  firmware i_est 2.039 A vs true mean 2.073 A
+== det_c47u (Tcmd 0.8 N.m, Csv 47 uF, mode 1)
+  motor current mean 2.123 A, grip torque 0.807 N.m
+  SERVO_SENSE-GND: min 0.182  max 0.399  mean 0.339 V
+  SVN-GND:         min 0.136  max 0.515 V
+  GND-BAT_GND:     min 0.215  max 0.416  mean 0.359 V
+  SVN-BAT_GND:     min 0.418  max 0.877 V
+  driver input H1: high-level min 2.790 V, low-level min -0.460 V
+  driver input L1: high-level min 3.073 V, low-level min -0.510 V
+  U3A pin3 max 0.741 V; TL072 out 1.500..1.500 V; ADC_A 1.084..1.285; ADC_B 0.735..1.608
+  firmware i_est 2.039 A vs true mean 2.123 A
+== det_bipolar (Tcmd 0.8 N.m, Csv 1 uF, mode 2)
+  motor current mean 1.920 A, grip torque 0.797 N.m
+  SERVO_SENSE-GND: min -0.750  max 0.718  mean 0.292 V
+  SVN-GND:         min -1.476  max 1.406 V
+  GND-BAT_GND:     min -0.240  max 0.415  mean 0.312 V
+  SVN-BAT_GND:     min -1.271  max 1.321 V
+  driver input H1: high-level min 1.895 V, low-level min -0.457 V
+  driver input L1: high-level min 3.147 V, low-level min -1.405 V
+  U3A pin3 max 0.804 V; TL072 out 1.500..1.500 V; ADC_A 1.085..1.740; ADC_B 0.020..2.500
+  firmware i_est 2.040 A vs true mean 1.920 A
+== full_fixed
+  t=0.24 Tcmd 0.30  grip 0.223  Tdel 0.089  Im 0.399  iest 0.367  m 0.31  VGND 0.047
+  t=0.34 Tcmd 0.50  grip 0.499  Tdel 0.498  Im 1.306  iest 1.275  m 0.49  VGND 0.135
+  t=0.44 Tcmd 0.80  grip 0.808  Tdel 0.807  Im 2.072  iest 2.039  m 0.84  VGND 0.551
+  t=0.51 Tcmd 0.50  grip 0.791  Tdel 0.791  Im 1.306  iest 1.275  m 0.49  VGND 0.134
+  t=0.60 Tcmd -0.30  grip -0.000  Tdel 0.000  Im -0.174  iest -0.146  m -0.25  VGND 0.027
+  impact: peak grip torque 0.825 N.m at t=0.375; contact at t=0.230
+  (t>5ms) SERVO_SENSE min -0.343 max 0.547; SVN-GND min -0.467 max 1.037; GND min -0.189 max 0.641; Vdiv max 5.250
+  aux servo step: GND mean 0.353 -> 0.551 V; grip 0.805 -> 0.807
+== full_asdrawn
+  t=0.24 Tcmd 0.30  grip 1.445  Tdel 1.445  Im 2.378  iest 0.000  m 0.95  VGND 0.475
+  t=0.34 Tcmd 0.50  grip 1.428  Tdel 1.428  Im 2.378  iest 0.000  m 0.95  VGND 0.475
+  t=0.44 Tcmd 0.80  grip 1.411  Tdel 1.411  Im 2.297  iest 0.000  m 0.95  VGND 0.660
+  t=0.51 Tcmd 0.50  grip 1.400  Tdel 1.400  Im 2.378  iest 0.000  m 0.95  VGND 0.475
+  t=0.60 Tcmd -0.30  grip 0.000  Tdel -0.058  Im -0.334  iest -0.000  m -0.95  VGND 0.084
+  impact: peak grip torque 2.063 N.m at t=0.079; contact at t=0.077
+  (t>5ms) SERVO_SENSE min -0.175 max 0.519; SVN-GND min -0.588 max 1.039; GND min -0.027 max 0.697; Vdiv max 5.110
+  aux servo step: GND mean 0.475 -> 0.659 V; grip 1.418 -> 1.413
