@@ -53,10 +53,10 @@ Our end-effector covers all three cases with one mechanism:
 
 | 2-finger parallel | 3-finger |
 |---|---|
-| ![2-finger parallel mode](media/mode_2finger.png) | ![3-finger mode](media/mode_3finger.png) |
+| ![2-finger parallel mode](Project%20photos/mode_2finger.png) | ![3-finger mode](Project%20photos/mode_3finger.png) |
 | Finger 3 retracted and flipped down; fingers 1 & 2 clamp a rectangular block. | Pinion 1 closes fingers 1 & 2 while pinion 2 drives finger 3 in, for a 3-point grip on a cylinder. |
 | **Large object** | **Pointer / press** |
-| ![Large-object mode](media/mode_large.png) | ![Pointer mode](media/mode_pointer.png) |
+| ![Large-object mode](Project%20photos/mode_large.png) | ![Pointer mode](Project%20photos/mode_pointer.png) |
 | Fingers 1 & 2 at full opening; finger 3 flipped clear, so the part can sit where it would be. | Finger 3 flipped horizontal and pushed out by its rack to press a button. |
 
 Finger colours: **red** = finger 1 (long rack), **purple** = finger 2 (short rack), **green** = finger 3, **blue** = perpendicular rack, **brass** = pinions.
@@ -75,7 +75,7 @@ Finger colours: **red** = finger 1 (long rack), **purple** = finger 2 (short rac
 
 ## 3. Build Instructions
 
-![Assembled prototype, labelled](media/prototype_annotated.jpg)
+![Assembled prototype, labelled](Project%20photos/prototype_annotated.jpg)
 
 *The assembled prototype: parallel gripper with its rack, third claw with its rack and flip servo (servo 3), drive servos 1 and 2, the ESP32-CAM on top, and the electronics (custom PCB and battery pack).*
 
@@ -99,11 +99,11 @@ Finger colours: **red** = finger 1 (long rack), **purple** = finger 2 (short rac
 6. **Mesh the pinions with the racks.** Check that both parallel fingers move symmetrically and that the third-claw rack slides freely along its whole travel.
 7. **Fit the electronics:** the custom PCB (ESP32-C3), the battery pack, and the ESP32-CAM on top of the frame. Wire them as in Section 4.3.
 
-![Top-down view of the prototype](media/prototype_topdown.jpg)
+![Top-down view of the prototype](Project%20photos/prototype_topdown.jpg)
 
 *Top-down view: the gripper frame with the ESP32-CAM, the perpendicular third-claw rack running down the middle, the battery pack and the custom PCB.*
 
-![Fusion 360 assembly](media/fusion_assembly.png)
+![Fusion 360 assembly](Project%20photos/fusion_assembly.jpeg)
 
 *The Fusion 360 assembly (`final assem`) the parts were cut from.*
 
@@ -185,9 +185,10 @@ _Wiring diagram / schematic: see the PCB link in Section 6._
 
 | Item | Link |
 |---|---|
-| Fusion 360 assembly (`final assem`) | _paste Fusion share link_ (screenshot: [media/fusion_assembly.png](media/fusion_assembly.png)) |
-| STEP export (`final_assembly.step`) | _repo path or link_ |
-| Individual parts (STL / STEP) | _repo folder link_ |
+| Fusion 360 assembly (`final assem`) | _paste Fusion share link_ (screenshot: [media/fusion_assembly.png](Project%20photos/fusion_assembly.jpeg)) |
+| STEP export (`final assem 001.STEP`) | [CAD Design/final assem 001.STEP](CAD%20Design/final%20assem%20001.STEP) |
+| Individual parts (STL / STEP) | [CAD Design/](CAD%20Design/) (e.g. [middlefingerjoint.step](CAD%20Design/middlefingerjoint.step)) |
+| KiCad PCB project and Gerbers | [PCB Design/](PCB%20Design/) · [Gerbers](PCB%20Design/Gerber/) · [team69_PCB.zip](PCB%20Design/team69_PCB.zip) |
 | EasyEDA project | _paste link_ |
 | CircuitSpell public project | _paste link_ |
 
@@ -195,41 +196,89 @@ _Wiring diagram / schematic: see the PCB link in Section 6._
 
 ## 7. Photos & Demo Video
 
-| | |
-|---|---|
-| CAD render: isometric | ![CAD iso](media/cad_iso.png) |
-| CAD render: gear train (servo side) | ![CAD gear train](media/cad_bottom.png) |
-| Physical prototype (labelled) | ![Prototype](media/prototype_annotated.jpg) |
-| Physical prototype (top-down) | ![Prototype top-down](media/prototype_topdown.jpg) |
-| Fusion 360 assembly | ![Fusion assembly](media/fusion_assembly.png) |
-| CAD render: 2-finger mode | ![2-finger CAD](media/mode_2finger.png) |
-| CAD render: 3-finger mode | ![3-finger CAD](media/mode_3finger.png) |
-| CAD render: large-object mode | ![Large-object CAD](media/mode_large.png) |
-| CAD render: pointer mode | ![Pointer CAD](media/mode_pointer.png) |
-| 2-finger grip demo | `![2-finger](media/2finger.jpg)` |
-| 3-finger grip demo | `![3-finger](media/3finger.jpg)` |
-| Pointer / button-press demo | `![Pointer](media/pointer.jpg)` |
+### Demo video
 
-**Demo video:** _paste YouTube / Drive link_
+<p align="center">
+  <a href="https://drive.google.com/file/d/1eZU7B2N83B3w_JYEghIJ-No-ev81UrVe/view?usp=sharing">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20the%20demo-Google%20Drive-red?style=for-the-badge" alt="Watch the demo video"/>
+  </a>
+</p>
+
+### Physical prototype
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/prototype_annotated.jpg" width="100%" alt="Assembled prototype (labelled)"/><br/><sub><b>Assembled prototype (labelled)</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/prototype_topdown.jpg" width="100%" alt="Top-down view"/><br/><sub><b>Top-down view</b></sub></td>
+  </tr>
+</table>
+
+### CAD renders
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/cad_iso.png" width="100%" alt="Isometric view"/><br/><sub><b>Isometric view</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/cad_bottom.png" width="100%" alt="Gear train (servo side)"/><br/><sub><b>Gear train (servo side)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/CAD1.jpeg" width="100%" alt="Assembly: view 1"/><br/><sub><b>Assembly: view 1</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/CAD2.jpeg" width="100%" alt="Assembly: view 2"/><br/><sub><b>Assembly: view 2</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="Project%20photos/fusion_assembly.jpeg" width="80%" alt="Fusion 360 assembly"/><br/><sub><b>Fusion 360 assembly (<code>final assem</code>)</b></sub></td>
+  </tr>
+</table>
+
+### Grip modes (CAD)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/mode_2finger.png" width="100%" alt="2-finger parallel"/><br/><sub><b>2-finger parallel</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/mode_3finger.png" width="100%" alt="3-finger"/><br/><sub><b>3-finger</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/mode_large.png" width="100%" alt="Large object"/><br/><sub><b>Large object</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/mode_pointer.png" width="100%" alt="Pointer / press"/><br/><sub><b>Pointer / press</b></sub></td>
+  </tr>
+</table>
+
+### Fabrication and electronics
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="Project%20photos/3D_printing.jpeg" width="100%" alt="3D printing the pinions"/><br/><sub><b>3D printing the pinions</b></sub></td>
+    <td align="center" width="50%"><img src="Project%20photos/Battery.jpeg" width="100%" alt="2S Li-ion pack with TP5100 charger"/><br/><sub><b>2S Li-ion pack with TP5100 charger</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="Project%20photos/Kicad_image.png" width="90%" alt="Custom PCB"/><br/><sub><b>Custom PCB: KiCad layout (left) and 3D view (right)</b></sub></td>
+  </tr>
+</table>
+
+### Grip demos
+
+_Photos of the 2-finger grip, 3-finger grip and button press: to be added._
 
 ---
 
 ## 8. FirmGen Task List Screenshots
 
-FirmGen's generated firmware plan and iteration history:
+FirmGen's requirements tracking for the ESP32-CAM firmware:
 
-| Stage | Screenshot |
-|---|---|
-| Initial generated plan | `![FirmGen plan](media/firmgen_plan.png)` |
-| Iteration 1 | `![FirmGen iter 1](media/firmgen_iter1.png)` |
-| Iteration 2 | `![FirmGen iter 2](media/firmgen_iter2.png)` |
-| Final task list | `![FirmGen final](media/firmgen_final.png)` |
+<p align="center"><img src="Firmgen/Firmgen-Camera_firmware/Screenshot%202026-12-19%20113145.png" width="45%" alt="FirmGen requirements tracking"/></p>
+
+_Screenshots of the initial plan and the iterations: to be added._
 
 ---
 
 ## Team
 
-_Names and roles._
+<p align="center"><img src="Project%20photos/Team.jpeg" width="70%" alt="Team photo"/></p>
+
+| Name | Role |
+|---|---|
+| K Nandan | CAD / Simulation |
+| Aldrin Nath | CAD / Electronics |
+| Nirmal U S | Electronics / Firmware |
 
 ## License
 
